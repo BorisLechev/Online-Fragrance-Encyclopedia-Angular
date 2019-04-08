@@ -1,0 +1,50 @@
+.jumbotron {
+    width: 100%; 
+    /* width: 100vh; */
+    height: 100vh;
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.4)), url("../../../assets/images/jumbotronBackground.png") no-repeat center;
+    background-size: cover;
+    border-radius: 0;
+}
+
+.jumbotron-data h1 {
+    margin: 0;
+    color: white;
+    font-size: 66px;
+    padding: 90px 0 30px 100px;
+    width: 500px;
+    letter-spacing: 2px;
+}
+
+.jumbotron-data h2 {
+    margin: 0;
+    color: white;
+    font-size: 26px;
+    padding-top: 5px;
+    padding-left: 100px;
+    padding-bottom: 5px;
+    width: 500px;
+    letter-spacing: 2px;
+}
+
+.jumbotron-button {
+    margin: 20px 0 200px 100px;
+    padding: 10px 15px;
+    font-size: 26px;
+    color: white;
+    background: transparent;
+    border: none;
+    border: 2px solid white;
+}
+
+.jumbotron-button-link {
+    color: white;
+    background: transparent;
+    text-decoration: none;
+}
+
+.jumbotron-button-link:hover {
+    color: white;
+    background: transparent;
+    text-decoration: none;
+}

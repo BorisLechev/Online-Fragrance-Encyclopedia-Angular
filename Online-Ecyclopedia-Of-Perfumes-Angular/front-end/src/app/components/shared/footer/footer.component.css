@@ -1,0 +1,15 @@
+footer {
+  color: white;
+  text-align: center;
+  font-size: 20px;
+  background-color: #3b3f51;
+  padding: 1rem;
+}
+
+.footer-year {
+  margin-right: 15px;
+}
+
+.fa-github {
+  color: white;
+}
