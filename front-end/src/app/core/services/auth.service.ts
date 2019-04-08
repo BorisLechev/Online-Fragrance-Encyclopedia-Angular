@@ -6,7 +6,7 @@ import { Router } from '@angular/router';
   providedIn: 'root'
 })
 export class AuthService {
-  private readonly loginUrl = 'http://localhost:9999/auth/login';
+  private readonly signInUrl = 'http://localhost:9999/auth/login';
   private readonly signUpUrl = 'http://localhost:9999/auth/signup';
 
   constructor(private http: HttpClient, private router: Router) { }
@@ -19,8 +19,8 @@ export class AuthService {
     return this.http.post(this.signUpUrl, creadidentials); // хедърите се закачат в token.interceptor
   }
 
-  login(creadidentials) {
-    return this.http.post(this.loginUrl, creadidentials); // хедърите се закачат в token.interceptor
+  signIn(creadidentials) {
+    return this.http.post(this.signInUrl, creadidentials); // хедърите се закачат в token.interceptor
   }
 
   logout() {

@@ -3,28 +3,30 @@ const passport = require('passport');
 const validator = require('validator');
 const router = new express.Router();
 
-const passwordPattern = /^.*(?=.{8,})(?=.*[a-zA-Z\W_])(?=.*\d).*$/g;
+const passwordPattern = /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,16}$/g;
+const emailPattern = /^(?:[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*|"(?:[\x01-\x08\x0b\x0c\x0e-\x1f\x21\x23-\x5b\x5d-\x7f]|\\[\x01-\x09\x0b\x0c\x0e-\x7f])*")@(?:(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?|\[(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?|[a-z0-9-]*[a-z0-9]:(?:[\x01-\x08\x0b\x0c\x0e-\x1f\x21-\x5a\x53-\x7f]|\\[\x01-\x09\x0b\x0c\x0e-\x7f])+)\])$/;
+const usernamePattern = /^[a-zA-Z\d]+([_.\-]?[a-zA-Z\d])*$/;
 
 function validateSignUpForm(inputForm) {
   const errors = {};
   let isValid = true;
   let message = '';
 
-  if (typeof inputForm.username !== 'string' || inputForm.username.trim().length < 5) {
-    errors.username = 'Username must be at least 5 characters in length.';
-    message = 'Username must be at least 5 characters in length.';
+  if (typeof inputForm.username !== 'string' || inputForm.username.trim().length < 2 || inputForm.username.trim().length > 17 || !usernamePattern.test(inputForm.username)) {
+    errors.username = 'Invalid username.';
+    message = 'Invalid username.';
     isValid = false;
   }
 
-  if (typeof inputForm.email !== 'string' || !validator.isEmail(inputForm.email)) {
+  if (typeof inputForm.email !== 'string' || !validator.isEmail(inputForm.email) || !emailPattern.test(inputForm.email)) {
     errors.email = 'Invalid mail.';
     message = 'Invalid mail.';
     isValid = false;
   }
 
-  if (typeof inputForm.password !== 'string' || inputForm.password.trim().length < 8 || !passwordPattern.test(inputForm.password)) {
-    errors.password = 'Password must contain both latin letters and digits at least 8 characters in length.';
-    message = 'Password must contain both latin letters and digits at least 8 characters in length.';
+  if (typeof inputForm.password !== 'string' || !passwordPattern.test(inputForm.password)) {
+    errors.password = 'Invalid password.';
+    message = 'Invalid password.';
     isValid = false;
   }
 
@@ -46,13 +48,13 @@ function validateLoginForm(inputForm) {
   let isValid = true;
   let message = '';
 
-  if (typeof inputForm.username !== 'string' || inputForm.username.trim().length < 5) {
-    errors.username = 'Username must be at least 5 characters in length.';
+  if (typeof inputForm.username !== 'string' || inputForm.username.trim().length < 2 || inputForm.username.trim().length > 17 || !usernamePattern.test(inputForm.username)) {
+    errors.username = 'Invalid username.';
     isValid = false;
   }
 
-  if (!inputForm || typeof inputForm.password !== 'string' || inputForm.password.trim().length < 8) {
-    errors.password = 'Password must be at least 8 characters in length.';
+  if (typeof inputForm.password !== 'string' || !passwordPattern.test(inputForm.password)) {
+    errors.password = 'Invalid password.';
     isValid = false;
   }
 

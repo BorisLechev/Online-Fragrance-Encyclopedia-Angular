@@ -4,7 +4,7 @@
       <div class="col-lg-4"></div>
       <div class="col-lg-4 middle">
         <h1>Sign up</h1>
-        <form [formGroup]="form" (submit)="register()">
+        <form [formGroup]="form" (submit)="signUp()">
           <div class="form-group input-group">
             <div class="input-group-prepend">
               <span class="input-group-text"> <i class="fa fa-user"></i> </span>
@@ -16,6 +16,12 @@
           </div>
           <div class="alert alert-danger" *ngIf="f.username.errors?.pattern">
             Invalid username
+          </div>
+          <div class="alert alert-danger" *ngIf="f.username.errors?.minlength">
+            Username must be at least 2 characters
+          </div>
+          <div class="alert alert-danger" *ngIf="f.username.errors?.maxlength">
+            Username must be less than 13 characters
           </div>
           <div class="form-group input-group">
             <div class="input-group-prepend">
@@ -36,21 +42,21 @@
             <input class="form-control" placeholder="Create password" type="password" formControlName="password">
           </div>
           <div class="alert alert-danger" *ngIf="f.password.touched && f.password.errors?.required">
-            This field is required
+            This field is required.
           </div>
           <div class="alert alert-danger" *ngIf="f.password.errors?.pattern">
-            Password must contain digits and letters and must be between 8 - 16 characters in length
+            Password must contain both latin letters and digits and must be between 8 and 16 characters in length.
           </div>
           <div class="form-group input-group">
             <div class="input-group-prepend">
               <span class="input-group-text"> <i class="fa fa-lock"></i> </span>
             </div>
-            <input class="form-control" placeholder="Repeat password" type="password" formControlName="repeatPassword">
+            <input class="form-control" placeholder="Confirm password" type="password" formControlName="confirmPassword">
           </div>
-          <div class="alert alert-danger" *ngIf="f.repeatPassword.touched && f.repeatPassword.errors?.required">
+          <div class="alert alert-danger" *ngIf="f.confirmPassword.touched && f.confirmPassword.errors?.required">
             This field is required
           </div>
-          <div class="alert alert-danger" *ngIf="f.password?.value !== f.repeatPassword?.value">
+          <div class="alert alert-danger" *ngIf="f.password?.value !== f.confirmPassword?.value">
             Passwords do not match
           </div>
           <div class="form-group">

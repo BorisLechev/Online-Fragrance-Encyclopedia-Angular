@@ -1,8 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
-import { AuthService } from 'src/app/core/services/auth.service';
 import { ToastrService } from 'ngx-toastr';
+import { AuthService } from 'src/app/core/services/auth.service';
 
 @Component({
   selector: 'app-login',
@@ -27,10 +27,9 @@ export class LoginComponent implements OnInit {
     });
   }
 
-  login() {
-    // console.log(this.form); // към това bind-ме w <form> html
+  signIn() {
     this.authService
-      .login(this.form.value)
+      .signIn(this.form.value)
       .subscribe((data) => {
         localStorage.setItem('token', data['token']);
         localStorage.setItem('username', data['user']['username']);
