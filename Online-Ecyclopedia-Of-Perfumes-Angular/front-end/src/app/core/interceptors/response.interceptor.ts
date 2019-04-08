@@ -15,7 +15,7 @@ export class ResponseInterceptor implements HttpInterceptor {
         return next.handle(req).pipe(tap((success) => {
             if (success instanceof HttpResponse) {
                 if (success.url.endsWith('login') || success.url.endsWith('signup') || success.url.endsWith('createfragrance') || success.url.includes('delete')) {
-                    this.toastr.success('Success');
+                    // this.toastr.success('Success');
                 }
             }
         }), catchError((error) => {

@@ -1,7 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Router } from '@angular/router';
-import { ToastrService } from 'ngx-toastr';
 
 @Injectable({
   providedIn: 'root'
@@ -10,7 +9,7 @@ export class AuthService {
   private readonly loginUrl = 'http://localhost:9999/auth/login';
   private readonly signUpUrl = 'http://localhost:9999/auth/signup';
 
-  constructor(private http: HttpClient, private router: Router, private toastr: ToastrService) { }
+  constructor(private http: HttpClient, private router: Router) { }
 
   get token() {
     return localStorage.getItem('token');
@@ -26,7 +25,6 @@ export class AuthService {
 
   logout() {
     localStorage.clear();
-    this.toastr.success('Successfully logged out.');
     this.router.navigate(['/']);
   }
 

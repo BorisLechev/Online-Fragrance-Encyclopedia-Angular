@@ -17,6 +17,10 @@ header {
   /* background-size: cover; */
 }
 
+a {
+  cursor: pointer;
+}
+
 .logo {
   position: fixed;
   float: left;

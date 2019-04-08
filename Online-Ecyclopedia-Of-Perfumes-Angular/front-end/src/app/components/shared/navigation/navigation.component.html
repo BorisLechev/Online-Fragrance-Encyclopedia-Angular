@@ -5,14 +5,15 @@
     </div>
 
     <div class="logo">
-      <img src="../../../../assets/images/whiteLogo.png" alt="whiteLogo">
+      <a routerLink="/home"><img src="../../../../assets/images/whiteLogo.png" alt="whiteLogo"></a>
     </div>
 
     <div class="menu">
       <ul>
         <li><a routerLink="/home">Home</a></li>
         <li><a routerLink="/signup">Sign up</a></li>
-        <li><a routerLink="/signin">Log in</a></li>
+        <li *ngIf="!authService.isAuthenticated()"><a routerLink="/signin">Log in</a></li>
+        <li *ngIf="authService.isAuthenticated()"><a (click)="logout()">Logout</a></li>
       </ul>
     </div>
   </nav>

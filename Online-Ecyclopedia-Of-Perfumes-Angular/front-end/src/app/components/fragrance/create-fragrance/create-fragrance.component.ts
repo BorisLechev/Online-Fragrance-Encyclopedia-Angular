@@ -8,7 +8,7 @@ import { FormBuilder, Validators } from '@angular/forms';
 })
 export class CreateFragranceComponent implements OnInit {
   form;
-  image: '../../../../assets/images/create-edit-background.png';
+  
   constructor(private fb: FormBuilder) { }
 
   ngOnInit() {
