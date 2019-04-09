@@ -1,5 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
+import { FragranceService } from 'src/app/core/services/fragrance/fragrance.service';
+import { Router } from '@angular/router';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-create-fragrance',
@@ -8,8 +11,21 @@ import { FormBuilder, Validators } from '@angular/forms';
 })
 export class CreateFragranceComponent implements OnInit {
   form;
-  
-  constructor(private fb: FormBuilder) { }
+  fragranceCategoryAromatic: string[] = ['Aromatic Aquatic', 'Aromatic Fougere', 'Aromatic Fruity', 'Aromatic Green', 'Aromatic Spicy'];
+  fragranceCategoryChypre: string[] = ['Chypre Floral', 'Chypre Fruity'];
+  fragranceCategoryCitrus: string[] = ['Citrus Aromatic', 'Citrus Gourmand'];
+  fragranceCategoryFloral: string[] = ['Floral Aldehyde', 'Floral Aquatic', 'Floral Fruity', 'Floral Fruity Gourmand', 'Floral Green'];
+  fragranceCategoryOriental: string[] = ['Oriental Floral', 'Oriental Fougere', 'Oriental Spicy', 'Oriental Vanilla', 'Oriental Woody'];
+  fragranceCategoryWoody: string[] = ['Woody Aquatic', 'Woody Aromatic', 'Woody Chypre', 'Woody Floral Musk', 'Woody Spicy'];
+  fragranceTypeArray: string[] = ['Eau de Parfum', 'Eau de Toilette', 'Eau de Cologne', 'Pour Homme', 'Parfum'];
+  sexArray: string[] = ['Male', 'Female', 'Unisex', 'Other'];
+
+  constructor(
+    private fb: FormBuilder,
+    private fragranceService: FragranceService,
+    private router: Router,
+    private toastr: ToastrService
+  ) { }
 
   ngOnInit() {
     this.form = this.fb.group({ // group група от много полета form отива в <form> html
@@ -29,7 +45,12 @@ export class CreateFragranceComponent implements OnInit {
   }
 
   createFragrance() {
-    console.log(this.form); // към това bind-ме w <form> html
+    this.fragranceService
+      .createFragrance(this.form.value)
+      .subscribe((data) => {
+        this.toastr.success(data['message']);
+        this.router.navigate(['/home']);
+      });
   }
 
   get f() {

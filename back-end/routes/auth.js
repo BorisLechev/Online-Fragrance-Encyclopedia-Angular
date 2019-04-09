@@ -53,13 +53,13 @@ function validateLoginForm(inputForm) {
     isValid = false;
   }
 
-  if (typeof inputForm.password !== 'string' || !passwordPattern.test(inputForm.password)) {
+  if (typeof inputForm.password !== 'string' || inputForm.password.length < 8 || inputForm.password.length > 16) {
     errors.password = 'Invalid password.';
     isValid = false;
   }
 
   if (!isValid) {
-    message = 'Sign in form has errors.';
+    message = 'Incorrect username or password.';
   }
 
   return {

@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import $ from 'jquery';
-import { AuthService } from 'src/app/core/services/auth.service';
+import { AuthService } from 'src/app/core/services/auth/auth.service';
 import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 

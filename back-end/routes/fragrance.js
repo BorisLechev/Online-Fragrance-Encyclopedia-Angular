@@ -1,7 +1,11 @@
 const express = require('express');
 const authCheck = require('../config/auth-check');
 const Fragrance = require('../models/Fragrance');
+const User = require('../models/User');
 const router = new express.Router();
+
+const namePattern = /^[A-Z][\s\S]{2,15}$/;
+const imageUrlPattern= /^(https:)([/|.|\w|\s|-])*\.(?:jpg|png)$/;
 
 function validateFragranceForm(inputForm) {
   const errors = {};
@@ -10,16 +14,17 @@ function validateFragranceForm(inputForm) {
 
   inputForm.price = parseFloat(inputForm.price);
 
-  if (typeof inputForm.name !== 'string' || inputForm.name.length < 3) {
-    errors.name = 'Fragrance name must be at least 3 characters in length.';
-    message = 'Fragrance name must be at least 3 characters in length.';
+  if (typeof inputForm.name !== 'string' || !namePattern.test(inputForm.name)) {
+    errors.name = 'Invalid fragrance name.';
+    message = 'Invalid fragrance name.';
     validationResult = false;
   }
 
-  // if (inputForm.fragranceType !== 'Eau de Parfum' || inputForm.fragranceType !== 'Eau de Toilette' || inputForm.fragranceType !== 'Eau de Cologne' || inputForm.fragranceType !== 'Pour Homme' || inputForm.fragranceType !== 'Parfum') {
-  //   errors.fragranceType = 'Fragrance type must be Eau de (Parfum, Toilette, Cologne) or Pour Homme or Parfum.';
-  //   validationResult = false;
-  // }
+  if (inputForm.fragranceType !== 'Eau de Parfum' && inputForm.fragranceType !== 'Eau de Toilette' && inputForm.fragranceType !== 'Eau de Cologne' && inputForm.fragranceType !== 'Pour Homme' && inputForm.fragranceType !== 'Parfum') {
+    errors.fragranceType = 'Invalid fragrance type.';
+    message = 'Invalid fragrance type.';
+    validationResult = false;
+  }
 
   if (inputForm.baseNotes.split(',').length < 2 || inputForm.baseNotes.indexOf(',') === -1 || inputForm.baseNotes === '') {
     errors.baseNotes = 'Base notes input form must contains at least 2 notes in length, separated by comma.';
@@ -39,14 +44,8 @@ function validateFragranceForm(inputForm) {
     validationResult = false;
   }
 
-  // if ((inputForm.sex.charAt(0).toUpperCase() + inputForm.sex.slice(1).toLowerCase() !== ('Male' && 'Female' && 'Unisex'))) {
-  //   errors.sex = 'Category must be (Male, Female or Unisex)';
-  //   validationResult = false;
-  // }
-
-  if (inputForm.fragranceCategory.split(',').length < 1 || inputForm.fragranceCategory.indexOf(',') === -1 || inputForm.fragranceCategory === '') {
-    errors.fragranceCategory = 'You should have at least 1 category, separated by comma.';
-    message = 'You should have at least 2 categories, separated by comma.';
+  if ((inputForm.sex !== 'Male' && inputForm.sex !== 'Female' && inputForm.sex !== 'Unisex' && inputForm.sex !== 'Other')) {
+    errors.sex = 'Category must be one of these Male, Female, Unisex or Other';
     validationResult = false;
   }
 
@@ -62,15 +61,15 @@ function validateFragranceForm(inputForm) {
     validationResult = false;
   }
 
-  if (inputForm.price < 10) {
-    errors.price = 'Price must be at least €10.';
-    message = 'Price must be at least €10.';
+  if (inputForm.price < 10 || inputForm.price > 2000000) {
+    errors.price = 'Price must be at least €10 and less than €2000000.';
+    message = 'Price must be at least €10 and less than €2000000';
     validationResult = false;
   }
 
-  if (typeof inputForm.imageUrl !== 'string' || !inputForm.imageUrl.startsWith('https://')) {
-    errors.imageUrl = 'Invalid image url.';
-    message = 'Image Url must start with https:// protocol.';
+  if (typeof inputForm.imageUrl !== 'string' || !imageUrlPattern.test(inputForm.imageUrl)) {
+    errors.imageUrl = 'Image Url must start with https:// and end with .jpg or .png.';
+    message = 'Image Url must start with https:// and end with .jpg or .png.';
     validationResult = false;
   }
 
@@ -83,8 +82,10 @@ function validateFragranceForm(inputForm) {
 
 router.post('/create', authCheck, (req, res) => {
   const fragranceObj = req.body;
-
-  if (req.user.roles.indexOf('Admin') > -1) {
+  const userId = req.userId;
+  const dbAdminId=User.find({_id: userId})._conditions._id;
+  // if (req.user.roles.indexOf('Admin') > -1) {
+    if (userId === dbAdminId) {
     const validationResult = validateFragranceForm(fragranceObj);
 
     if (!validationResult.isValid) {
@@ -93,7 +94,7 @@ router.post('/create', authCheck, (req, res) => {
         errors: validationResult.errors,
         message: validationResult.message
       });
-    }
+     }
 
     Fragrance
       .create(fragranceObj)
@@ -147,7 +148,7 @@ router.post('/edit/:id', authCheck, (req, res) => {
       return res.status(422).json({
         isValid: false,
         errors: validationResult.errors,
-        message: validationResult.message
+        message: validationResult.errors
       });
     }
 

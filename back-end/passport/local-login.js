@@ -19,7 +19,7 @@ module.exports = new PassportLocalStrategy({
     })
     .then(user => {
       if (!user || !user.authenticate(userToLogin.password)) {
-        const error = new Error('Incorrect username or password');
+        const error = new Error('Incorrect username or password.');
         error.name = 'IncorrectCredentialsError';
         return done(error);
       }
@@ -28,7 +28,14 @@ module.exports = new PassportLocalStrategy({
         sub: user.id
       };
 
-      const token = jwt.sign(inputForm, 's0m3 r4nd0m str1ng');
+      // const token = jwt.sign(inputForm, 'somesupersecret');
+      const token = jwt.sign({
+        username: user.username,
+        userId: user._id.toString(),
+        isAdmin: user._id.toString() === '5caa239c3e91ba24ecc2f282'
+      }, 'somesupersecret', {
+        expiresIn: 60 * 20
+      }); 
 
       const data = {
         username: user.username
