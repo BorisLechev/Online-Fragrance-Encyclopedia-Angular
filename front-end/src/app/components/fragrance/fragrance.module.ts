@@ -8,7 +8,7 @@ import { FragranceRoutingModule } from './fragrance-routing.module';
 @NgModule({
   declarations: [
     CreateFragranceComponent,
-    EditFragranceComponent
+    EditFragranceComponent,
   ],
   imports: [
     CommonModule,

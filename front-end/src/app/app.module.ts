@@ -4,22 +4,18 @@ import { NgModule } from '@angular/core';
 import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
 import { ReactiveFormsModule } from '@angular/forms';
 import { ToastrModule } from 'ngx-toastr';
-// import { CreateFragranceComponent } from './components/fragrance/create-fragrance/create-fragrance.component';
+
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
-import { HomeComponent } from './components/home/home.component';
 import { ResponseInterceptor } from './core/interceptors/response.interceptor';
 import { TokenInterceptor } from './core/interceptors/token.interceptor';
 import { AuthenticateModule } from './components/authentication/authenticate.module';
 import { SharedComponentsModule } from './components/shared/shared-components.module';
-// import { EditFragranceComponent } from './components/fragrance/edit-fragrance/edit-fragrance.component';
+import { HomeModule } from './components/home/home-module/home.module';
 
 @NgModule({
   declarations: [
-    AppComponent,
-    // CreateFragranceComponent,
-    HomeComponent,
-    // EditFragranceComponent,
+    AppComponent
   ],
   imports: [
     BrowserModule,
@@ -29,7 +25,8 @@ import { SharedComponentsModule } from './components/shared/shared-components.mo
     ReactiveFormsModule,
     ToastrModule.forRoot(),
     AuthenticateModule,
-    SharedComponentsModule
+    SharedComponentsModule,
+    HomeModule
   ],
   providers: [
     { provide: HTTP_INTERCEPTORS, useClass: ResponseInterceptor, multi: true },

@@ -1,0 +1,9 @@
+<main>
+  <section class="home-fragrance-section">
+      <div class="row">
+       <div *ngFor="let fragrance of fragrances$ | async">
+          <app-fragrance-card [fragrance]="fragrance"></app-fragrance-card>
+       </div>
+      </div>
+  </section>
+</main>

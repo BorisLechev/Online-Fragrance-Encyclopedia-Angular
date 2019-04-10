@@ -62,7 +62,7 @@
           <div class="form-group">
             <button [disabled]="invalid" type="submit" class="btn btn-primary btn-block">Create Account</button>
           </div>
-          <p class="text-center">Have an account? <a class="signup-footer" routerLink="/signin">Log In</a> </p>
+          <p *ngIf="!authService.isAuthenticated()" class="text-center">Have an account? <a class="signup-footer" routerLink="/signin">Log In</a> </p>
         </form>
       </div>
       <div class="col-lg-4"></div>
