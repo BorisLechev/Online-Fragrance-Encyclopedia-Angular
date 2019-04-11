@@ -1,5 +1,6 @@
 export default interface FragranceModel {
     _id: string;
+    fragrance: object;
     baseNotes: [];
     middleNotes: [];
     topNotes: [];

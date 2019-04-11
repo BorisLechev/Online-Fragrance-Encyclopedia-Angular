@@ -12,7 +12,7 @@ const fragranceRoutes: Route[] = [
 
 @NgModule({
   imports: [
-    RouterModule.forChild(fragranceRoutes)
+    RouterModule.forChild(fragranceRoutes),
   ],
   exports: [
     RouterModule

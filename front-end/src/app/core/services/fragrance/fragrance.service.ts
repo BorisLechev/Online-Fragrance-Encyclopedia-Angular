@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import FragranceCard from '../../models/FragranceCard';
+import FragranceModel from '../../models/Fragrance';
 
 const baseUrl = 'http://localhost:9999/fragrance';
 
@@ -11,11 +12,23 @@ export class FragranceService {
 
   constructor(private http: HttpClient) { }
 
-  createFragrance(data) {
+  createFragrance(data: object) {
     return this.http.post(baseUrl + '/create', data);
+  }
+
+  editFragrance(data: object, id: string) {
+    return this.http.put(baseUrl + `/edit/${id}`, data);
   }
 
   allFragrances() {
     return this.http.get<FragranceCard[]>(baseUrl + '/all');
+  }
+
+  deleteFragrance(id: string) {
+    return this.http.delete(baseUrl + `/delete/${id}`);
+  }
+
+  getDetails(id: string) {
+    return this.http.get<FragranceModel[]>(baseUrl + `/details/${id}`);
   }
 }

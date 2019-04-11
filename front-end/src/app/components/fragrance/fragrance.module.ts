@@ -13,7 +13,7 @@ import { FragranceRoutingModule } from './fragrance-routing.module';
   imports: [
     CommonModule,
     ReactiveFormsModule,
-    FragranceRoutingModule
+    FragranceRoutingModule,
   ]
 })
 export class FragranceModule { }

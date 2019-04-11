@@ -4,7 +4,7 @@ const Fragrance = require('../models/Fragrance');
 const User = require('../models/User');
 const router = new express.Router();
 
-const namePattern = /^[A-Z][\s\S]{2,15}$/;
+const namePattern = /^[A-Z][\s\S]{2,30}$/;
 const imageUrlPattern= /^(https:)([/|.|\w|\s|-])*\.(?:jpg|png)$/;
 
 function validateFragranceForm(inputForm) {
@@ -26,23 +26,23 @@ function validateFragranceForm(inputForm) {
     validationResult = false;
   }
 
-  if (inputForm.baseNotes.split(',').length < 2 || inputForm.baseNotes.indexOf(',') === -1 || inputForm.baseNotes === '') {
-    errors.baseNotes = 'Base notes input form must contains at least 2 notes in length, separated by comma.';
-    message = 'Base notes input form must contains at least 2 notes in length, separated by comma.';
-    validationResult = false;
-  }
+  // if (inputForm.baseNotes.split(',').length < 2 || inputForm.baseNotes.indexOf(',') === -1 || inputForm.baseNotes === '') {
+  //   errors.baseNotes = 'Base notes input must contain between 2 and 10 notes, separated by comma and space.';
+  //   message = 'Base notes input must contain between 2 and 10 notes, separated by comma and space.';
+  //   validationResult = false;
+  // }
 
-  if (inputForm.middleNotes.split(',').length < 2 || inputForm.middleNotes.indexOf(',') === -1 || inputForm.middleNotes === '') {
-    errors.middleNotes = 'Middle notes input form must contains at least 2 notes in length, separated by comma.';
-    message = 'Middle notes input form must contains at least 2 notes in length, separated by comma.';
-    validationResult = false;
-  }
+  // if (inputForm.middleNotes.split(',').length < 2 || inputForm.middleNotes.indexOf(',') === -1 || inputForm.middleNotes === '') {
+  //   errors.middleNotes = 'Middle notes input must contain between 2 and 10 notes, separated by comma and space.';
+  //   message = 'Middle notes input must contain between 2 and 10 notes, separated by comma and space.';
+  //   validationResult = false;
+  // }
 
-  if (inputForm.topNotes.split(',').length < 2 || inputForm.topNotes.indexOf(',') === -1 || inputForm.topNotes === '') {
-    errors.topNotes = 'Top notes input form must contains at least 2 notes in length, separated by comma.';
-    message = 'Top notes input form must contains at least 2 notes in length, separated by comma.';
-    validationResult = false;
-  }
+  // if (inputForm.topNotes.split(',').length < 2 || inputForm.topNotes.indexOf(',') === -1 || inputForm.topNotes === '') {
+  //   errors.topNotes = 'Top notes input must contain between 2 and 10 notes, separated by comma and space.';
+  //   message = 'Top notes input must contain between 2 and 10 notes, separated by comma and space.';
+  //   validationResult = false;
+  // }
 
   if ((inputForm.sex !== 'Male' && inputForm.sex !== 'Female' && inputForm.sex !== 'Unisex' && inputForm.sex !== 'Other')) {
     errors.sex = 'Category must be one of these Male, Female, Unisex or Other';
@@ -85,7 +85,7 @@ router.post('/create', authCheck, (req, res) => {
   const userId = req.userId;
   const dbAdminId=User.find({_id: userId})._conditions._id;
   // if (req.user.roles.indexOf('Admin') > -1) {
-    if (userId === dbAdminId) {
+  if (userId === dbAdminId) {
     const validationResult = validateFragranceForm(fragranceObj);
 
     if (!validationResult.isValid) {
@@ -125,8 +125,11 @@ router.post('/create', authCheck, (req, res) => {
   }
 });
 
-router.post('/edit/:id', authCheck, (req, res) => {
-  if (req.user.roles.indexOf('Admin') > -1) {
+router.put('/edit/:id', authCheck, (req, res) => {
+  const userId = req.userId;
+  const dbAdminId=User.find({_id: userId})._conditions._id;
+  // if (req.user.roles.indexOf('Admin') > -1) {
+  if (userId === dbAdminId) {
     const fragranceId = req.params.id;
     const {
       name,
@@ -152,9 +155,9 @@ router.post('/edit/:id', authCheck, (req, res) => {
       });
     }
 
-    req.body.baseNotes = req.body.baseNotes.split(',').filter(i => i !== '');
-    req.body.middleNotes = req.body.middleNotes.split(',').filter(i => i !== '');
-    req.body.topNotes = req.body.topNotes.split(',').filter(i => i !== '');
+    // req.body.baseNotes = req.body.baseNotes.split(',').filter(i => i !== '');
+    // req.body.middleNotes = req.body.middleNotes.split(',').filter(i => i !== '');
+    // req.body.topNotes = req.body.topNotes.split(',').filter(i => i !== '');
 
     Fragrance
       .findById(fragranceId)
@@ -211,8 +214,10 @@ router.post('/edit/:id', authCheck, (req, res) => {
 
 router.delete('/delete/:id', authCheck, (req, res) => {
   const id = req.params.id;
-
-  if (req.user.roles.indexOf('Admin') > -1) {
+  const userId = req.userId;
+  const dbAdminId=User.find({_id: userId})._conditions._id;
+  // if (req.user.roles.indexOf('Admin') > -1) {
+  if (userId === dbAdminId) {
     Fragrance
       .findByIdAndDelete(id)
       .then(() => {
