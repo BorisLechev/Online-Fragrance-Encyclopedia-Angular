@@ -1,9 +1,9 @@
 <article class="fragrance-card-external">
   <div class="fragrance-card-inner">
     <div class="fragrance-card">
-      <a routerLink="['/fragrance/details/', fragrance._id]"
+      <a (click)="fragranceDetails()"
          class="fragrance-card-link">
-        <img class="fragrance-card-picture" src={{fragrance.imageUrl}} alt="fragrance-image" />
+        <img class="fragrance-card-picture" src="{{fragrance.imageUrl}}" alt="fragrance-image" />
 
         <div class="fragrance-card-data">
           <span class="fragrance-card-title">{{fragrance.name}}</span>

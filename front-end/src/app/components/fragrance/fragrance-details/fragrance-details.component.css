@@ -1,0 +1,147 @@
+body {
+  font-family: Circular, -apple-system, BlinkMacSystemFont, Roboto, Helvetica Neue, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+.data-wrapper-data {
+  flex: 0 0 33.333333%;
+  max-width: 33.333333%;
+  position: relative;
+  width: 100%;
+  min-height: 1px;
+  padding-right: 15px;
+  padding-left: 40px;
+  box-sizing: border-box;
+}
+
+.data-wrapper-ingredients {
+  flex: 0 0 33.333333%;
+  max-width: 33.333333%;
+  position: relative;
+  width: 100%;
+  min-height: 1px;
+  padding-right: 15px;
+  padding-left: 200px;
+  box-sizing: border-box;
+}
+
+.fragrance-title {
+  box-sizing: border-box;
+  font-size: 1.75rem;
+  /* display: block; */
+  cursor: text;
+  color: rgb(0, 0, 0);
+  display: flex;
+  -webkit-box-align: center;
+  align-items: center;
+  -webkit-box-pack: justify;
+  justify-content: space-between;
+  font-weight: bold;
+  flex-basis: 100%;
+  text-align: left;
+  line-height: 1.18;
+  padding: 0px;
+}
+
+dl {
+  margin-block-start: 1em;
+  margin-block-end: 1em;
+  margin-inline-start: 0px;
+  margin-inline-end: 0px;
+}
+
+.dl-ingredients {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.ingredients-info-wrapper {
+  width: 100%;
+  padding-right: 40px;
+}
+
+.ingredients-info-topic-wrapper {
+  font-weight: 300;
+  margin-top: 1rem;
+}
+
+.ingredients-info-topic-div-wrapper {
+  display: inline;
+}
+
+.info-topic {
+  font-weight: bold;
+  color: rgb(0, 0, 0);
+  display: inline-block;
+  cursor: help;
+  text-decoration: none;
+  border-bottom: 1px dashed rgb(0, 0, 0);
+}
+
+.info-dd {
+  margin: 0;
+  padding: 0;
+}
+
+main {
+  display: block;
+  box-sizing: border-box;
+}
+
+.fragrance-details-wrapper {
+  max-width: 1200px;
+  width: 100%;
+  padding-right: 15px;
+  padding-left: 15px;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.fragrance-section {
+  display: flex;
+  flex-wrap: wrap;
+  margin-right: -15px;
+  margin-left: -15px;
+  margin-top: 2em;
+  box-sizing: border-box;
+}
+
+.picture-wrapper {
+  flex: 0 0 33.333333%;
+  max-width: 33.333333%;
+  position: relative;
+  width: 100%;
+  min-height: 1px;
+  padding-right: 15px;
+  padding-left: 15px;
+}
+
+.fragrance-picture {
+  width: 100%;
+  height: 100%;
+  vertical-align: middle;
+  border-style: none;
+  box-sizing: border-box;
+}
+
+p {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  display: block;
+  margin-block-start: 1em;
+  margin-block-end: 1em;
+  margin-inline-start: 0px;
+  margin-inline-end: 0px;
+  box-sizing: border-box;
+}
+
+.fragrance-type-data {
+  font-size: 1.1rem;
+  font-weight: 300;
+  margin-bottom: 0.5rem;
+  line-height: 1.5;
+  margin: 0 0 1.3em;
+}

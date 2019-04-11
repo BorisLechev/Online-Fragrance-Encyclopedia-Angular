@@ -1,5 +1,5 @@
 import { Component, OnInit, Input } from '@angular/core';
-import { Router, ActivatedRoute } from '@angular/router';
+import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import FragranceCard from 'src/app/core/models/FragranceCard';
 import { AuthService } from 'src/app/core/services/auth/auth.service';
@@ -18,7 +18,6 @@ export class FragranceCardComponent implements OnInit {
     public authService: AuthService,
     private fragranceService: FragranceService,
     private router: Router,
-    private route: ActivatedRoute,
     private toastr: ToastrService
   ) { }
 
@@ -35,5 +34,9 @@ export class FragranceCardComponent implements OnInit {
 
   editFragrance() {
     this.router.navigate([`/fragrance/edit/${this.fragrance._id}`]);
+  }
+
+  fragranceDetails() {
+    this.router.navigate([`/fragrance/details/${this.fragrance._id}`]);
   }
 }
