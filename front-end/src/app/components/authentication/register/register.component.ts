@@ -32,8 +32,9 @@ export class RegisterComponent implements OnInit {
     this.authService
       .signUp(this.form.value)
       .subscribe((data) => {
-        this.toastr.success(data['message']);
         this.router.navigate(['/signin']);
+        this.toastr.success(data['message']);
+        this.toastr.info('Please, Sign In.');
       });
   }
 

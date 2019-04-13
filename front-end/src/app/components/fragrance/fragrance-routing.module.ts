@@ -8,7 +8,7 @@ const fragranceRoutes: Route[] = [
   { path: '', redirectTo: '/home', pathMatch: 'full' },
   { path: 'create', component: CreateFragranceComponent },
   { path: 'edit/:id', component: EditFragranceComponent },
-  { path: 'details/:id', component: FragranceDetailsComponent }
+  { path: 'details/:id', component: FragranceDetailsComponent },
 ];
 
 @NgModule({

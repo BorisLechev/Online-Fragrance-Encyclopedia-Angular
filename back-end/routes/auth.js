@@ -24,7 +24,7 @@ function validateSignUpForm(inputForm) {
     isValid = false;
   }
 
-  if (typeof inputForm.password !== 'string' || !passwordPattern.test(inputForm.password)) {
+  if (inputForm.password.length < 8 || inputForm.password.length > 16) {
     errors.password = 'Invalid password.';
     message = 'Invalid password.';
     isValid = false;
@@ -53,7 +53,7 @@ function validateLoginForm(inputForm) {
     isValid = false;
   }
 
-  if (typeof inputForm.password !== 'string' || inputForm.password.length < 8 || inputForm.password.length > 16) {
+  if (inputForm.password.length < 8 || inputForm.password.length > 16) {
     errors.password = 'Invalid password.';
     isValid = false;
   }
@@ -112,8 +112,8 @@ router.post('/login', (req, res, next) => {
       if (err.name === 'IncorrectCredentialsError') {
         return res.status(401).json({
           isValid: false,
-          message: 'Invalid username or password.',
-          errors: 'Invalid username or password.'
+          message: 'Incorrect username or password.',
+          errors: 'Incorrect username or password.'
         });
       }
 

@@ -37,6 +37,10 @@ export class FragranceCardComponent implements OnInit {
   }
 
   fragranceDetails() {
-    this.router.navigate([`/fragrance/details/${this.fragrance._id}`]);
+    if (this.authService.isAuthenticated()) {
+      this.router.navigate([`/fragrance/details/${this.fragrance._id}`]);
+    } else {
+      this.toastr.warning('Please, sign in.');
+    }
   }
 }

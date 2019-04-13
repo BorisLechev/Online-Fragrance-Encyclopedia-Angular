@@ -5,12 +5,14 @@ import { CreateFragranceComponent } from './create-fragrance/create-fragrance.co
 import { EditFragranceComponent } from './edit-fragrance/edit-fragrance.component';
 import { FragranceRoutingModule } from './fragrance-routing.module';
 import { FragranceDetailsComponent } from './fragrance-details/fragrance-details.component';
+import { FragranceCommentComponent } from './fragrance-comment/fragrance-comment.component';
 
 @NgModule({
   declarations: [
     CreateFragranceComponent,
     EditFragranceComponent,
     FragranceDetailsComponent,
+    FragranceCommentComponent,
   ],
   imports: [
     CommonModule,

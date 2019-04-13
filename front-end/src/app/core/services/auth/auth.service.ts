@@ -29,10 +29,11 @@ export class AuthService {
   }
 
   isAuthenticated() {
-    return this.token !== null;
+    return window.localStorage.length > 0  && this.token !== null && (window.localStorage.getItem("roles") === 'User'
+    || window.localStorage.getItem("roles") === 'Admin');
   }
 
   isAdmin() {
-    return localStorage.getItem('roles') === 'Admin' && this.token !== null;
+    return window.localStorage.length > 0  && this.token !== null && window.localStorage.getItem("roles") === 'Admin';
   }
 }

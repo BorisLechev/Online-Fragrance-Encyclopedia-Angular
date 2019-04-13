@@ -1,5 +1,4 @@
 import { Component, OnInit } from '@angular/core';
-import { Observable } from 'rxjs';
 import FragranceCard from 'src/app/core/models/FragranceCard';
 import { FragranceService } from 'src/app/core/services/fragrance/fragrance.service';
 
@@ -9,12 +8,25 @@ import { FragranceService } from 'src/app/core/services/fragrance/fragrance.serv
   styleUrls: ['./fragrance-section.component.css']
 })
 export class FragranceSectionComponent implements OnInit {
-  fragrances$: Observable<FragranceCard[]>;
+  // fragrances$: Observable<FragranceCard[]>;
+  fragrancesToView: FragranceCard[];
+  fragrances: FragranceCard[];
+  typedFragrance: string = '';
 
   constructor(private fragranceService: FragranceService) { }
 
   ngOnInit() {
-    this.fragrances$ = this.fragranceService.allFragrances();
+    // this.fragrances$ = this.fragranceService.allFragrances();
+    this.fragranceService.allFragrances().subscribe((data) => {
+      this.fragrancesToView = data;
+    });
   }
 
+  searchChange(event) {
+    this.typedFragrance = event.target.value;
+    this.fragranceService.allFragrances().subscribe((fragrances) => {
+      this.fragrances = fragrances;
+      this.fragrancesToView = this.fragrances.filter(fragrance => fragrance.name.toLowerCase().includes(this.typedFragrance.toLowerCase()));
+    });
+  }
 }

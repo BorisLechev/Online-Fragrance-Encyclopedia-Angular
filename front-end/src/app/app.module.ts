@@ -15,7 +15,7 @@ import { HomeModule } from './components/home/home-module/home.module';
 
 @NgModule({
   declarations: [
-    AppComponent
+    AppComponent,
   ],
   imports: [
     BrowserModule,
