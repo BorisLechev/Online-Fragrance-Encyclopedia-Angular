@@ -1,0 +1,21 @@
+<nav>
+ <mat-toolbar color="background" class="toolbar">
+    <div fxHide.gt-xs>
+        <a mat-icon-button (click)="toggleSidenav()">
+          <mat-icon class="menu-icon">menu</mat-icon>
+        </a>
+    </div>
+    <ul fxFlex fxLayout  fxLayoutGap="20px" fxHide.xs class="navigation-links">
+      <div class="logo">
+        <a routerLink="/home"><img src="../../../../assets/images/whiteLogo.png" alt="whiteLogo"></a>
+      </div>
+      <div fxFlex fxLayout fxLayoutAlign="flex-end" fxLayoutGap="20px" fxHide.xs>
+        <li><a routerLink="/home">Home</a></li>
+        <li><a routerLink="/signup">Sign up</a></li>
+        <li *ngIf="authService.isAdmin()"><a routerLink="/admin/fragrance/create">Create</a></li>
+        <li *ngIf="!authService.isAuthenticated()"><a routerLink="/signin">Log in</a></li>
+        <li *ngIf="authService.isAuthenticated()"><a (click)="logout()" class="logout-link">Logout</a></li>
+      </div>
+    </ul>
+  </mat-toolbar>
+</nav>

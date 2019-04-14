@@ -1,0 +1,36 @@
+<article class="fragrance-card-external">
+  <div class="fragrance-card-inner">
+    <div class="fragrance-card">
+      <a (click)="fragranceDetails()"
+         class="fragrance-card-link">
+        <img class="fragrance-card-picture" src="{{fragrance.imageUrl}}" alt="fragrance-image" />
+
+        <div class="fragrance-card-data">
+          <span class="fragrance-card-title">{{fragrance.name}}</span>
+        </div>
+        <div *ngIf="authService.isAdmin()" class="fragrance-card-footer">
+          <button class="fragrance-card-button-edit" (click)="editFragrance()">
+              <i class="far fa-edit"></i>
+          </button>
+          <a routerLink="/home">
+            <button type="submit" class="fragrance-card-button-delete" (click)="deleteFragrance(fragrance._id)">
+              <i class="far fa-trash-alt"></i>
+            </button>
+          </a>
+        </div>
+        <div *ngIf="!authService.isAdmin()" class="fragrance-card-footer">
+          <a routerLink="['/user/fragrance/details/', fragrance._id]">
+            <button type="submit" class="fragrance-card-button-details">
+              <i class="fas fa-info"></i>
+            </button>
+          </a>
+          <a routerLink="['/user/fragrance/details/', fragrance._id]">
+            <button type="submit" class="fragrance-card-button-comment">
+              <i class="far fa-comments"></i>
+            </button>
+          </a>
+        </div>
+      </a>
+    </div>
+  </div>
+</article>
