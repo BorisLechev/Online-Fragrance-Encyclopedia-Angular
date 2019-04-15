@@ -1,0 +1,16 @@
+.review-container {
+  background-color: #9DB8CD;
+  padding-left: 87px;
+  padding-top: 20px;
+  width: 101.1%;
+}
+
+button {
+  background-color: #3B3F51;
+  cursor: not-allowed;
+}
+
+.card {
+  margin-top: 10px;
+  margin-bottom: 10px;
+}

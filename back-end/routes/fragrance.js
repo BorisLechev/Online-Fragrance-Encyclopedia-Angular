@@ -5,7 +5,7 @@ const User = require('../models/User');
 const router = new express.Router();
 
 const namePattern = /^[A-Z][\s\S]{2,30}$/;
-const imageUrlPattern= /^(https:)([/|.|\w|\s|-])*\.(?:jpg|png)$/;
+const imageUrlPattern = /^(https:)([/|.|\w|\s|-])*\.(?:jpg|png)$/;
 
 function validateFragranceForm(inputForm) {
   const errors = {};
@@ -83,7 +83,7 @@ function validateFragranceForm(inputForm) {
 router.post('/create', authCheck, (req, res) => {
   const fragranceObj = req.body;
   const userId = req.userId;
-  const dbAdminId=User.find({_id: userId})._conditions._id;
+  const dbAdminId = User.find({ _id: userId })._conditions._id;
   // if (req.user.roles.indexOf('Admin') > -1) {
   if (userId === dbAdminId) {
     const validationResult = validateFragranceForm(fragranceObj);
@@ -94,7 +94,7 @@ router.post('/create', authCheck, (req, res) => {
         errors: validationResult.errors,
         message: validationResult.message
       });
-     }
+    }
 
     Fragrance
       .create(fragranceObj)
@@ -127,7 +127,7 @@ router.post('/create', authCheck, (req, res) => {
 
 router.put('/edit/:id', authCheck, (req, res) => {
   const userId = req.userId;
-  const dbAdminId=User.find({_id: userId})._conditions._id;
+  const dbAdminId = User.find({ _id: userId })._conditions._id;
   // if (req.user.roles.indexOf('Admin') > -1) {
   if (userId === dbAdminId) {
     const fragranceId = req.params.id;
@@ -215,7 +215,7 @@ router.put('/edit/:id', authCheck, (req, res) => {
 router.delete('/delete/:id', authCheck, (req, res) => {
   const id = req.params.id;
   const userId = req.userId;
-  const dbAdminId=User.find({_id: userId})._conditions._id;
+  const dbAdminId = User.find({ _id: userId })._conditions._id;
   // if (req.user.roles.indexOf('Admin') > -1) {
   if (userId === dbAdminId) {
     Fragrance
@@ -245,64 +245,6 @@ router.get('/all', (req, res) => {
     .find()
     .then(fragrances => {
       res.status(200).json(fragrances);
-    });
-});
-
-router.post('/comment/:id', authCheck, (req, res) => {
-  const id = req.params.id;
-  const comment = req.body.comment;
-  const username = req.user.username;
-
-  if (comment.length < 10) {
-    return res.status(400).json({
-      message: 'Comment must be at least 10 characters in length.',
-      isValid: false
-    });
-  }
-
-  Fragrance
-    .findById(id)
-    .then(fragrance => {
-      if (!fragrance) {
-        return res.status(404).json({
-          message: 'Fragrance not found.',
-          isValid: false
-        });
-      }
-
-      let commentObj = {
-        comment,
-        author: username
-      };
-
-      let comments = fragrance.comments;
-
-      comments.push(commentObj);
-      fragrance.comments = comments;
-
-      fragrance
-        .save()
-        .then((fragranceComment) => {
-          res.status(201).json({
-            message: 'Comment added successfully.',
-            isValid: true,
-            data: fragranceComment
-          });
-        })
-        .catch((err) => {
-          console.log(err);
-          return res.status(400).json({
-            message: 'Something went wrong.',
-            isValid: false
-          });
-        });
-    })
-    .catch((err) => {
-      console.log(err)
-      return res.status(400).json({
-        message: 'Something went wrong.',
-        isValid: false
-      });
     });
 });
 
