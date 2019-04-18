@@ -6,8 +6,7 @@ import { Router } from '@angular/router';
   providedIn: 'root'
 })
 export class AuthService {
-  private readonly signInUrl = 'http://localhost:9999/auth/login';
-  private readonly signUpUrl = 'http://localhost:9999/auth/signup';
+  private readonly baseUrl = 'http://localhost:9999/auth';
 
   constructor(private http: HttpClient, private router: Router) { }
 
@@ -16,11 +15,11 @@ export class AuthService {
   }
 
   signUp(creadidentials) {
-    return this.http.post(this.signUpUrl, creadidentials); // хедърите се закачат в token.interceptor
+    return this.http.post(this.baseUrl + '/signup', creadidentials); // хедърите се закачат в token.interceptor
   }
 
   signIn(creadidentials) {
-    return this.http.post(this.signInUrl, creadidentials); // хедърите се закачат в token.interceptor
+    return this.http.post(this.baseUrl + '/login', creadidentials); // хедърите се закачат в token.interceptor
   }
 
   logout() {
@@ -29,11 +28,15 @@ export class AuthService {
   }
 
   isAuthenticated() {
-    return window.localStorage.length > 0  && this.token !== null && (window.localStorage.getItem("roles") === 'User'
-    || window.localStorage.getItem("roles") === 'Admin');
+    return window.localStorage.length > 0 && this.token !== null && (window.localStorage.getItem("roles") === 'User'
+      || window.localStorage.getItem("roles") === 'Admin');
   }
 
   isAdmin() {
-    return window.localStorage.length > 0  && this.token !== null && window.localStorage.getItem("roles") === 'Admin';
+    return window.localStorage.length > 0 && this.token !== null && window.localStorage.getItem("roles") === 'Admin';
+  }
+
+  getAllUsersNumber() {
+    return this.http.get('http://localhost:9999/stats/all');
   }
 }

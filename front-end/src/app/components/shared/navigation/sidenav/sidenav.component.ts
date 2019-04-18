@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { AuthService } from 'src/app/core/services/auth/auth.service';
 import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
@@ -8,12 +8,9 @@ import { ToastrService } from 'ngx-toastr';
   templateUrl: './sidenav.component.html',
   styleUrls: ['./sidenav.component.css']
 })
-export class SidenavComponent implements OnInit {
+export class SidenavComponent {
 
   constructor(public authService: AuthService, private router: Router, private toastr: ToastrService) { }
-
-  ngOnInit() {
-  }
 
   logout() {
     this.authService.logout();

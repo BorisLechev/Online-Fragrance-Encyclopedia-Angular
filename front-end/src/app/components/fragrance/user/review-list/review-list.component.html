@@ -1,0 +1,17 @@
+<div class="col-md-8 review-style">
+    <div class="card text-black bg-light">
+      <div class="card-body">
+        <blockquote class="card-blockquote">
+          <p class="h6">{{review['content']}}</p>
+          <!-- <button class="btn btn-danger float-right btn-sm custom-button" *ngIf="authService.isAdmin() || r.creatorUsername === authService.getUsername()"><i class="fa fa-trash"></i></button>
+          <button class="btn btn-warning float-right btn-sm custom-button" *ngIf="authService.isAdmin() || r.creatorUsername === authService.getUsername()"><i class="fa fa-edit"></i></button>
+          <footer class="review-footer"> -->
+            <cite class="text-capitalize footer-color">"{{review['creatorUsername']}}"</cite>
+            <span class="review-date footer-color">
+              {{review['lastModified'] | date}}
+            </span>
+          <!-- </footer> -->
+        </blockquote>
+      </div>
+    </div>
+  </div>

@@ -7,7 +7,7 @@ const router = new express.Router();
 router.post('/create/:id', authCheck, (req, res) => {
   const fragranceId = req.params.id;
   const review = req.body.review;
-  // const username = req.user.username;
+  const username = req.body.creatorUsername;
 
   if (review.length < 10 || review.length > 1000) {
     return res.status(400).json({
@@ -28,7 +28,7 @@ router.post('/create/:id', authCheck, (req, res) => {
 
       let reviewObj = {
         content: review,
-        // creatorUsername: username
+        creatorUsername: username
       };
 
       Review

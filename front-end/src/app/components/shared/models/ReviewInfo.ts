@@ -1,6 +1,6 @@
 export interface ReviewInfo{
     _id: string;
-    // creatorUsername: string;
+    creatorUsername: string;
     content: string;
     lastModified: Date;
 }

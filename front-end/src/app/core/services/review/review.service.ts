@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { ReviewInfo } from '../../models/ReviewInfo';
+import { ReviewInfo } from '../../../components/shared/models/ReviewInfo';
 
 const baseUrl = 'http://localhost:9999/review';
 

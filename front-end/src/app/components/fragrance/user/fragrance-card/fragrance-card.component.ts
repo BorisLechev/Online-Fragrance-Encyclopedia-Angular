@@ -1,7 +1,7 @@
-import { Component, OnInit, Input } from '@angular/core';
+import { Component, Input, EventEmitter, Output } from '@angular/core';
 import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
-import FragranceCard from 'src/app/core/models/FragranceCard';
+import FragranceCard from 'src/app/components/shared/models/FragranceCard';
 import { AuthService } from 'src/app/core/services/auth/auth.service';
 import { FragranceService } from 'src/app/core/services/fragrance/fragrance.service';
 
@@ -28,6 +28,7 @@ export class FragranceCardComponent implements OnInit {
     this.fragranceService
       .deleteFragrance(id)
       .subscribe((data) => {
+        this.router.navigate(['/home']);
         this.toastr.success(data['message']);
       });
   }

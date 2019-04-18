@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import FragranceCard from '../../models/FragranceCard';
-import FragranceModel from '../../models/Fragrance';
+import FragranceCard from '../../../components/shared/models/FragranceCard';
+import FragranceModel from '../../../components/shared/models/Fragrance';
 
 const baseUrl = 'http://localhost:9999/fragrance';
 
@@ -30,5 +30,9 @@ export class FragranceService {
 
   getDetails(id: string) {
     return this.http.get<FragranceModel[]>(baseUrl + `/details/${id}`);
+  }
+
+  getFragrancesNumber() {
+    return this.http.get(baseUrl + '/all');
   }
 }
