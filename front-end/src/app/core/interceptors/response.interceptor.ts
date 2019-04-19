@@ -12,10 +12,12 @@ export class ResponseInterceptor implements HttpInterceptor {
     constructor(public toastr: ToastrService) { }
 
     intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
-        return next.handle(req).pipe(tap((success) => {
-            if (success instanceof HttpResponse) {
-                if (success.url.endsWith('login') || success.url.endsWith('signup') || success.url.endsWith('createfragrance') || success.url.includes('delete')) {
-                    // this.toastr.success('Success');
+        return next.handle(req).pipe(tap((response) => {
+            if (response instanceof HttpResponse) {
+                const message = response.body['message'];
+
+                if (message) {
+                    this.toastr.success(message);
                 }
             }
         }), catchError((error) => {

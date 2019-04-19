@@ -1,8 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import FragranceCard from 'src/app/components/shared/models/FragranceCard';
 import { FragranceService } from 'src/app/core/services/fragrance/fragrance.service';
-import { Observable } from 'rxjs';
-import { map, filter, retry } from 'rxjs/operators';
 
 @Component({
   selector: 'app-fragrance-section',

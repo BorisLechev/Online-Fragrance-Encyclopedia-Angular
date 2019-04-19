@@ -24,5 +24,4 @@ export class HomeComponent implements OnInit {
       this.usersNumber = Object.keys(data).length;
     });
   }
-
 }

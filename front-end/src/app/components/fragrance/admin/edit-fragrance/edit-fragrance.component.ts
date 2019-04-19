@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Validators, FormBuilder, FormGroup, AbstractControl } from '@angular/forms';
 import { Router, ActivatedRoute } from '@angular/router';
-import { ToastrService } from 'ngx-toastr';
 import { FragranceService } from 'src/app/core/services/fragrance/fragrance.service';
 
 @Component({
@@ -24,8 +23,7 @@ export class EditFragranceComponent implements OnInit {
     private fb: FormBuilder,
     private fragranceService: FragranceService,
     private router: Router,
-    private route: ActivatedRoute,
-    private toastr: ToastrService
+    private route: ActivatedRoute
   ) { }
 
   ngOnInit() {
@@ -55,7 +53,6 @@ export class EditFragranceComponent implements OnInit {
     const formValue = this.form.value;
     const id = this.route.snapshot.paramMap.get('id');
     this.fragranceService.editFragrance(formValue, id).subscribe((data) => {
-      this.toastr.success(data['message']);
       this.router.navigate(['/home']);
     });
   }

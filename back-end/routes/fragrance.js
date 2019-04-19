@@ -101,7 +101,7 @@ router.post('/create', authCheck, (req, res) => {
       .then((createdFragrance) => {
         res.status(201).json({
           isValid: true,
-          message: 'Fragrance added successfully.',
+          message: 'Fragrance created successfully.',
           data: createdFragrance
         });
       })
@@ -361,7 +361,6 @@ router.get('/details/:id', (req, res) => {
 
       res.status(200).json({
         isValid: true,
-        message: 'Fragrance details found successfully.',
         fragrance
       });
     });

@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Observable } from 'rxjs';
-import { ToastrService } from 'ngx-toastr';
 import FragranceModel from 'src/app/components/shared/models/Fragrance';
 import { FragranceService } from 'src/app/core/services/fragrance/fragrance.service';
 import { ReviewInfo } from 'src/app/components/shared/models/ReviewInfo';
@@ -20,8 +19,7 @@ export class FragranceDetailsComponent implements OnInit {
   constructor(
     private route: ActivatedRoute,
     private fragranceService: FragranceService,
-    private reviewService: ReviewService,
-    private toastr: ToastrService
+    private reviewService: ReviewService
   ) { }
 
   ngOnInit() {
@@ -40,7 +38,6 @@ export class FragranceDetailsComponent implements OnInit {
     this.reviewService
       .createReview(body, this.id)
       .subscribe((data) => {
-        this.toastr.success(data['message']);
         this.loadReviews();
       });
   }

@@ -1,8 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
-import { FragranceService } from 'src/app/core/services/fragrance/fragrance.service';
 import { Router } from '@angular/router';
-import { ToastrService } from 'ngx-toastr';
+import { FragranceService } from 'src/app/core/services/fragrance/fragrance.service';
 
 @Component({
   selector: 'app-create-fragrance',
@@ -23,8 +22,7 @@ export class CreateFragranceComponent implements OnInit {
   constructor(
     private fb: FormBuilder,
     private fragranceService: FragranceService,
-    private router: Router,
-    private toastr: ToastrService
+    private router: Router
   ) { }
 
   ngOnInit() {
@@ -48,7 +46,6 @@ export class CreateFragranceComponent implements OnInit {
     this.fragranceService
       .createFragrance(this.form.value)
       .subscribe((data) => {
-        this.toastr.success(data['message']);
         this.router.navigate(['/home']);
       });
   }

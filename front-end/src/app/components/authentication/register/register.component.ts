@@ -33,7 +33,6 @@ export class RegisterComponent implements OnInit {
       .signUp(this.form.value)
       .subscribe((data) => {
         this.router.navigate(['/signin']);
-        this.toastr.success(data['message']);
         this.toastr.info('Please, Sign In.');
       });
   }

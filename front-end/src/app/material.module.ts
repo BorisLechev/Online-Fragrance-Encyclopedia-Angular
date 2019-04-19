@@ -1,5 +1,11 @@
 import { NgModule } from '@angular/core';
-import { MatToolbarModule, MatIconModule, MatListModule, MatSidenavModule, MatButtonModule } from '@angular/material';
+import {
+    MatToolbarModule,
+    MatIconModule,
+    MatListModule,
+    MatSidenavModule,
+    MatButtonModule
+} from '@angular/material';
 
 @NgModule({
     imports: [
@@ -7,14 +13,14 @@ import { MatToolbarModule, MatIconModule, MatListModule, MatSidenavModule, MatBu
         MatIconModule,
         MatSidenavModule,
         MatListModule,
-        MatButtonModule
+        MatButtonModule,
     ],
     exports: [
         MatToolbarModule,
         MatIconModule,
         MatSidenavModule,
         MatListModule,
-        MatButtonModule
+        MatButtonModule,
     ]
 })
 
