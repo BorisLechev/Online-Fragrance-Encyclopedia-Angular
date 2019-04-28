@@ -1,6 +1,7 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
+import { Subscription } from 'rxjs';
 import { AuthService } from 'src/app/core/services/auth/auth.service';
 
 @Component({
@@ -8,8 +9,9 @@ import { AuthService } from 'src/app/core/services/auth/auth.service';
   templateUrl: './login.component.html',
   styleUrls: ['./login.component.css']
 })
-export class LoginComponent implements OnInit {
+export class LoginComponent implements OnInit, OnDestroy {
   form;
+  private signIn$: Subscription;
 
   constructor(
     private fb: FormBuilder,
@@ -26,7 +28,7 @@ export class LoginComponent implements OnInit {
   }
 
   signIn() {
-    this.authService
+    this.signIn$ = this.authService
       .signIn(this.form.value)
       .subscribe((data) => {
         localStorage.setItem('token', data['token']);
@@ -42,5 +44,11 @@ export class LoginComponent implements OnInit {
 
   get invalid() {
     return this.form.invalid;
+  }
+
+  ngOnDestroy() {
+    if (this.signIn$) {
+      this.signIn$.unsubscribe();
+    }
   }
 }

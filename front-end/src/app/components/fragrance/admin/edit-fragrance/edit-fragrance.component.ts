@@ -1,6 +1,7 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { Validators, FormBuilder, FormGroup, AbstractControl } from '@angular/forms';
 import { Router, ActivatedRoute } from '@angular/router';
+import { Subscription } from 'rxjs';
 import { FragranceService } from 'src/app/core/services/fragrance/fragrance.service';
 
 @Component({
@@ -8,7 +9,7 @@ import { FragranceService } from 'src/app/core/services/fragrance/fragrance.serv
   templateUrl: './edit-fragrance.component.html',
   styleUrls: ['./edit-fragrance.component.css']
 })
-export class EditFragranceComponent implements OnInit {
+export class EditFragranceComponent implements OnInit, OnDestroy {
   form: FormGroup;
   fragranceCategoryAromatic: string[] = ['Aromatic Aquatic', 'Aromatic Fougere', 'Aromatic Fruity', 'Aromatic Green', 'Aromatic Spicy'];
   fragranceCategoryChypre: string[] = ['Chypre Floral', 'Chypre Fruity'];
@@ -18,6 +19,7 @@ export class EditFragranceComponent implements OnInit {
   fragranceCategoryWoody: string[] = ['Woody Aquatic', 'Woody Aromatic', 'Woody Chypre', 'Woody Floral Musk', 'Woody Spicy'];
   fragranceTypeArray: string[] = ['Eau de Parfum', 'Eau de Toilette', 'Eau de Cologne', 'Pour Homme', 'Parfum'];
   sexArray: string[] = ['Male', 'Female', 'Unisex', 'Other'];
+  private editFragrance$: Subscription;
 
   constructor(
     private fb: FormBuilder,
@@ -45,16 +47,19 @@ export class EditFragranceComponent implements OnInit {
     this.fragranceService // да е попълнена edit формата
       .getDetails(this.route.snapshot.paramMap.get('id'))
       .subscribe((data) => {
-        this.form.patchValue({ ...data['fragrance']})
+        this.form.patchValue({ ...data['fragrance'] })
       });
   }
 
   editFragrance() {
     const formValue = this.form.value;
     const id = this.route.snapshot.paramMap.get('id');
-    this.fragranceService.editFragrance(formValue, id).subscribe((data) => {
-      this.router.navigate(['/home']);
-    });
+
+    this.editFragrance$ = this.fragranceService
+      .editFragrance(formValue, id)
+      .subscribe((data) => {
+        this.router.navigate(['/home']);
+      });
   }
 
   get f() {
@@ -67,5 +72,9 @@ export class EditFragranceComponent implements OnInit {
 
   get name(): AbstractControl {
     return this.form.get('name');
+  }
+
+  ngOnDestroy() {
+    this.editFragrance$.unsubscribe();
   }
 }

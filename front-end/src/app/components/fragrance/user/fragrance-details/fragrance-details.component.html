@@ -63,6 +63,8 @@
   <app-review-create class="review-create" [id]="fragrance._id" (createReviewEmitter)="submitReview($event)"></app-review-create>
   <app-review-list
   *ngFor="let review of (reviews$ | async)"
-  [review]="review">
+  [review]="review"
+  [id]="fragrance._id"
+  (deleteReviewEmitter)="deleteReview($event)">
   </app-review-list>
 </main>

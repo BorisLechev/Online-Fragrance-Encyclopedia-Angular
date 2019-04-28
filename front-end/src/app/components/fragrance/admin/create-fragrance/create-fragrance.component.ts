@@ -1,6 +1,7 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
+import { Subscription } from 'rxjs';
 import { FragranceService } from 'src/app/core/services/fragrance/fragrance.service';
 
 @Component({
@@ -8,7 +9,7 @@ import { FragranceService } from 'src/app/core/services/fragrance/fragrance.serv
   templateUrl: './create-fragrance.component.html',
   styleUrls: ['./create-fragrance.component.css']
 })
-export class CreateFragranceComponent implements OnInit {
+export class CreateFragranceComponent implements OnInit, OnDestroy {
   form;
   fragranceCategoryAromatic: string[] = ['Aromatic Aquatic', 'Aromatic Fougere', 'Aromatic Fruity', 'Aromatic Green', 'Aromatic Spicy'];
   fragranceCategoryChypre: string[] = ['Chypre Floral', 'Chypre Fruity'];
@@ -18,6 +19,7 @@ export class CreateFragranceComponent implements OnInit {
   fragranceCategoryWoody: string[] = ['Woody Aquatic', 'Woody Aromatic', 'Woody Chypre', 'Woody Floral Musk', 'Woody Spicy'];
   fragranceTypeArray: string[] = ['Eau de Parfum', 'Eau de Toilette', 'Eau de Cologne', 'Pour Homme', 'Parfum'];
   sexArray: string[] = ['Male', 'Female', 'Unisex', 'Other'];
+  private createFragrance$: Subscription;
 
   constructor(
     private fb: FormBuilder,
@@ -43,7 +45,7 @@ export class CreateFragranceComponent implements OnInit {
   }
 
   createFragrance() {
-    this.fragranceService
+    this.createFragrance$ = this.fragranceService
       .createFragrance(this.form.value)
       .subscribe((data) => {
         this.router.navigate(['/home']);
@@ -56,5 +58,9 @@ export class CreateFragranceComponent implements OnInit {
 
   get invalid() {
     return this.form.invalid;
+  }
+
+  ngOnDestroy() {
+    this.createFragrance$.unsubscribe();
   }
 }

@@ -1,6 +1,7 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
+import { Subscription } from 'rxjs';
 import { ToastrService } from 'ngx-toastr';
 import { AuthService } from 'src/app/core/services/auth/auth.service';
 
@@ -9,8 +10,9 @@ import { AuthService } from 'src/app/core/services/auth/auth.service';
   templateUrl: './register.component.html',
   styleUrls: ['./register.component.css']
 })
-export class RegisterComponent implements OnInit {
+export class RegisterComponent implements OnInit, OnDestroy {
   form;
+  private signUp$: Subscription;
 
   constructor(
     private fb: FormBuilder,
@@ -29,7 +31,7 @@ export class RegisterComponent implements OnInit {
   }
 
   signUp() {
-    this.authService
+    this.signUp$ = this.authService
       .signUp(this.form.value)
       .subscribe((data) => {
         this.router.navigate(['/signin']);
@@ -43,5 +45,11 @@ export class RegisterComponent implements OnInit {
 
   get invalid() {
     return this.form.invalid;
+  }
+
+  ngOnDestroy() {
+    if (this.signUp$) {
+      this.signUp$.unsubscribe();
+    }
   }
 }

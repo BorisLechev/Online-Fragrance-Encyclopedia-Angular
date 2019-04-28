@@ -39,4 +39,8 @@ export class AuthService {
   getAllUsersNumber() {
     return this.http.get('http://localhost:9999/stats/all');
   }
+
+  getUsername() {
+    return window.localStorage.getItem('username');
+  }
 }

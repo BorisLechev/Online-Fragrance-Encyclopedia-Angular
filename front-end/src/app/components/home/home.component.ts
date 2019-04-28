@@ -1,7 +1,6 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { FragranceService } from 'src/app/core/services/fragrance/fragrance.service';
-import { Observable } from 'rxjs';
-import FragranceCard from '../shared/models/FragranceCard';
+import { Subscription } from 'rxjs';
 import { AuthService } from 'src/app/core/services/auth/auth.service';
 
 @Component({
@@ -9,19 +8,26 @@ import { AuthService } from 'src/app/core/services/auth/auth.service';
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.css']
 })
-export class HomeComponent implements OnInit {
-  fragranceNumber: number;
-  usersNumber: number;
+export class HomeComponent implements OnInit, OnDestroy {
+  private fragranceNumber: number;
+  private usersNumber: number;
+  private getFragrancesNumber$: Subscription;
+  private getAllUsersNumber$: Subscription;
 
   constructor(private fragranceService: FragranceService, private authService: AuthService) { }
 
   ngOnInit() {
-    this.fragranceService.getFragrancesNumber().subscribe((data) => {
+    this.getFragrancesNumber$ = this.fragranceService.getFragrancesNumber().subscribe((data) => {
       this.fragranceNumber = Object.keys(data).length;
     });
 
-    this.authService.getAllUsersNumber().subscribe((data) => {
+    this.getAllUsersNumber$ = this.authService.getAllUsersNumber().subscribe((data) => {
       this.usersNumber = Object.keys(data).length;
     });
+  }
+
+  ngOnDestroy() {
+    this.getFragrancesNumber$.unsubscribe();
+    this.getAllUsersNumber$.unsubscribe();
   }
 }

@@ -18,4 +18,8 @@ export class ReviewService {
   getAllForFragrance(id: string) {
     return this.http.get<ReviewInfo[]>(baseUrl + `/fragrance/${id}`);
   }
+
+  deleteReview(id: string) {
+    return this.http.delete(baseUrl + `/delete/${id}`);
+  }
 }

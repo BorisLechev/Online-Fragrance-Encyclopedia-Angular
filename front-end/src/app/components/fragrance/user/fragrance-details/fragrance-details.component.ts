@@ -42,6 +42,14 @@ export class FragranceDetailsComponent implements OnInit {
       });
   }
 
+  deleteReview(id: string) {
+    this.reviewService
+      .deleteReview(id)
+      .subscribe((data) => {
+        this.loadReviews();
+      });
+  }
+
   loadReviews() {
     this.reviews$ = this.reviewService.getAllForFragrance(this.id);
   }

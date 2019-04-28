@@ -2,6 +2,7 @@ const express = require('express');
 const authCheck = require('../config/auth-check');
 const Review = require('../models/Review');
 const Fragrance = require('../models/Fragrance');
+const User = require('../models/User');
 const router = new express.Router();
 
 router.post('/create/:id', authCheck, (req, res) => {
@@ -78,11 +79,44 @@ router.get('/fragrance/:id', (req, res) => {
     .findById(fragranceId)
     .then((fragrance) => {
       Review
-        .find({ _id: fragrance.reviews })
+        .find({
+          _id: fragrance.reviews
+        })
         .then((reviews) => {
           res.status(200).json(reviews);
         });
     });
+});
+
+router.delete('/delete/:id', authCheck, (req, res) => {
+  const id = req.params.id;
+  const userId = req.userId;
+  const review = req.fragranceId;
+  const dbAdminId = User.find({
+    _id: userId
+  })._conditions._id;
+  // if (req.user.roles.indexOf('Admin') > -1) {
+  if (userId === dbAdminId) {
+    Review
+      .findByIdAndDelete(id)
+      .then(() => {
+        return res.status(200).json({
+          message: 'Review deleted successfully.',
+          isValid: true
+        });
+      })
+      .catch(() => {
+        return res.status(404).json({
+          message: 'Review does not exist.',
+          isValid: false
+        });
+      });
+  } else {
+    return res.status(400).json({
+      message: 'Invalid credentials.',
+      isValid: false
+    });
+  }
 });
 
 module.exports = router;
