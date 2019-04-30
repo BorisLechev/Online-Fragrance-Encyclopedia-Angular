@@ -61,6 +61,8 @@ export class CreateFragranceComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy() {
-    this.createFragrance$.unsubscribe();
+    if (this.createFragrance$) {
+      this.createFragrance$.unsubscribe();
+    }
   }
 }

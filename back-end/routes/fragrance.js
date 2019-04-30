@@ -250,7 +250,7 @@ router.get('/all', (req, res) => {
 
 router.post('/like/:id', authCheck, (req, res) => {
   const id = req.params.id;
-  const username = req.user.username;
+  const username = req.body.username;
 
   Fragrance
     .findById(id)
@@ -298,7 +298,7 @@ router.post('/like/:id', authCheck, (req, res) => {
 
 router.post('/unlike/:id', authCheck, (req, res) => {
   const id = req.params.id;
-  const username = req.user.username;
+  const username = req.body.username;
 
   Fragrance
     .findById(id)

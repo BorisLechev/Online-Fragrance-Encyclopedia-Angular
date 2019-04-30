@@ -1,31 +1,36 @@
-import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
-import { Observable } from 'rxjs';
+import { Component, OnInit, OnDestroy } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
+import { Observable, Subscription } from 'rxjs';
 import FragranceModel from 'src/app/components/shared/models/Fragrance';
 import { FragranceService } from 'src/app/core/services/fragrance/fragrance.service';
 import { ReviewInfo } from 'src/app/components/shared/models/ReviewInfo';
 import { ReviewService } from 'src/app/core/services/review/review.service';
+import { AuthService } from 'src/app/core/services/auth/auth.service';
 
 @Component({
   selector: 'app-fragrance-details',
   templateUrl: './fragrance-details.component.html',
   styleUrls: ['./fragrance-details.component.css']
 })
-export class FragranceDetailsComponent implements OnInit {
-  fragrance: FragranceModel[];
-  reviews$: Observable<ReviewInfo[]>;
-  id: string;
+export class FragranceDetailsComponent implements OnInit, OnDestroy {
+  private fragrance: FragranceModel[];
+  private fragrances$: Subscription;
+  private reviews$: Observable<ReviewInfo[]>;
+  private review$: Subscription;
+  private id: string;
 
   constructor(
     private route: ActivatedRoute,
+    private router: Router,
     private fragranceService: FragranceService,
-    private reviewService: ReviewService
+    private reviewService: ReviewService,
+    private authService: AuthService
   ) { }
 
   ngOnInit() {
     this.id = this.route.snapshot.params['id'];
 
-    this.fragranceService
+    this.fragrances$ = this.fragranceService
       .getDetails(this.id)
       .subscribe((data) => {
         this.fragrance = data['fragrance'];
@@ -35,7 +40,7 @@ export class FragranceDetailsComponent implements OnInit {
   }
 
   submitReview(body: Object) {
-    this.reviewService
+    this.review$ = this.reviewService
       .createReview(body, this.id)
       .subscribe((data) => {
         this.loadReviews();
@@ -43,14 +48,34 @@ export class FragranceDetailsComponent implements OnInit {
   }
 
   deleteReview(id: string) {
-    this.reviewService
+    this.review$ = this.reviewService
       .deleteReview(id)
       .subscribe((data) => {
         this.loadReviews();
       });
   }
 
+  onLikeButtonClick() {
+    this.fragranceService.likeFragrance(this.id, this.authService.getUsername());
+    this.router.navigate([`/user/fragrance/details/${this.id}`]);
+  }
+
+  onUnlikeButtonClick() {
+    this.fragranceService.unlikeFragrance(this.id, this.authService.getUsername());
+    this.router.navigate([`/user/fragrance/details/${this.id}`]);
+  }
+
   loadReviews() {
     this.reviews$ = this.reviewService.getAllForFragrance(this.id);
+  }
+
+  ngOnDestroy() {
+    if (this.fragrances$) {
+      this.fragrances$.unsubscribe();
+    }
+
+    if (this.review$) {
+      this.review$.unsubscribe();
+    }
   }
 }

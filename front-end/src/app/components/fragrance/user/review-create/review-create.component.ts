@@ -29,6 +29,7 @@ export class ReviewCreateComponent implements OnInit {
 
   submitReview() {
     const body = this.reviewForm.value;
+    
     body['_id'] = this.id;
     body['creatorUsername'] = localStorage.getItem('username');
 

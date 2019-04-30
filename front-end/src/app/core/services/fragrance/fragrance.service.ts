@@ -35,4 +35,16 @@ export class FragranceService {
   getFragrancesNumber() {
     return this.http.get(baseUrl + '/all');
   }
+
+  likeFragrance(id: string, username: string) {
+    return this.http
+      .post(baseUrl + `/like/${id}`, { username })
+      .subscribe();
+  }
+
+  unlikeFragrance(id: string, username: string) {
+    return this.http
+      .post(baseUrl + `/unlike/${id}`, { username })
+      .subscribe();
+  }
 }

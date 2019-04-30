@@ -75,6 +75,8 @@ export class EditFragranceComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy() {
-    this.editFragrance$.unsubscribe();
+    if (this.editFragrance$) {
+      this.editFragrance$.unsubscribe();
+    }
   }
 }

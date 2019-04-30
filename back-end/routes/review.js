@@ -82,6 +82,7 @@ router.get('/fragrance/:id', (req, res) => {
         .find({
           _id: fragrance.reviews
         })
+        .sort({ '_id': 'descending' })
         .then((reviews) => {
           res.status(200).json(reviews);
         });
@@ -91,7 +92,6 @@ router.get('/fragrance/:id', (req, res) => {
 router.delete('/delete/:id', authCheck, (req, res) => {
   const id = req.params.id;
   const userId = req.userId;
-  const review = req.fragranceId;
   const dbAdminId = User.find({
     _id: userId
   })._conditions._id;
