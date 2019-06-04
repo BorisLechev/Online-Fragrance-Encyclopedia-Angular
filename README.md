@@ -22,6 +22,8 @@ Guests can only see the homepage.
 Users can see fragrance details page.
 Users can search fragrances.
 Users can share their opinion/review in the comments section.
+Users can delete their comments.
+Users can like/dislike fragrances.
 ```
    
 ## Admin area
@@ -31,6 +33,7 @@ Admin can edit fragrance review.
 Admin can delete fragrance review.
 Admin can make comments in the comments section.
 Admin can search fragrances.
+Admin has right to delete user comments.
 ```
 
 ## Installation
