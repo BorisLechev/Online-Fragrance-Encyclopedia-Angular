@@ -3,6 +3,6 @@ import { Component } from '@angular/core';
 @Component({
   selector: 'app-architecture',
   templateUrl: './architecture.component.html',
-  styleUrls: ['./architecture.component.css']
+  styleUrls: ['./architecture.component.scss']
 })
 export class ArchitectureComponent {}

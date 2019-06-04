@@ -10,7 +10,7 @@ import { AuthService } from 'src/app/core/services/auth/auth.service';
 @Component({
   selector: 'app-fragrance-details',
   templateUrl: './fragrance-details.component.html',
-  styleUrls: ['./fragrance-details.component.css']
+  styleUrls: ['./fragrance-details.component.scss']
 })
 export class FragranceDetailsComponent implements OnInit, OnDestroy {
   private fragrance: FragranceModel[];

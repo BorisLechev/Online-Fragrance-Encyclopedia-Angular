@@ -7,7 +7,7 @@ import { FragranceService } from 'src/app/core/services/fragrance/fragrance.serv
 @Component({
   selector: 'app-create-fragrance',
   templateUrl: './create-fragrance.component.html',
-  styleUrls: ['./create-fragrance.component.css']
+  styleUrls: ['./create-fragrance.component.scss']
 })
 export class CreateFragranceComponent implements OnInit, OnDestroy {
   form;

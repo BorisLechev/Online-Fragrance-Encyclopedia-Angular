@@ -7,7 +7,7 @@ import { FragranceService } from 'src/app/core/services/fragrance/fragrance.serv
 @Component({
   selector: 'app-edit-fragrance',
   templateUrl: './edit-fragrance.component.html',
-  styleUrls: ['./edit-fragrance.component.css']
+  styleUrls: ['./edit-fragrance.component.scss']
 })
 export class EditFragranceComponent implements OnInit, OnDestroy {
   form: FormGroup;

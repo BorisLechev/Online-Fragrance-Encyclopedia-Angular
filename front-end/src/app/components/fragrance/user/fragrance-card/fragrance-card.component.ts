@@ -8,7 +8,7 @@ import { FragranceService } from 'src/app/core/services/fragrance/fragrance.serv
 @Component({
   selector: 'app-fragrance-card',
   templateUrl: './fragrance-card.component.html',
-  styleUrls: ['./fragrance-card.component.css']
+  styleUrls: ['./fragrance-card.component.scss']
 })
 export class FragranceCardComponent implements OnInit {
   @Input('fragrance')

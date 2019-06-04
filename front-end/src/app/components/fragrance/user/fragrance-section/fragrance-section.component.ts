@@ -6,7 +6,7 @@ import { FragranceService } from 'src/app/core/services/fragrance/fragrance.serv
 @Component({
   selector: 'app-fragrance-section',
   templateUrl: './fragrance-section.component.html',
-  styleUrls: ['./fragrance-section.component.css']
+  styleUrls: ['./fragrance-section.component.scss']
 })
 export class FragranceSectionComponent implements OnInit, OnDestroy {
   // fragrances$: Observable<FragranceCard[]>;

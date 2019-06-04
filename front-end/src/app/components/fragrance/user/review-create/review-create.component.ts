@@ -4,7 +4,7 @@ import { FormGroup, FormBuilder, Validators } from '@angular/forms';
 @Component({
   selector: 'app-review-create',
   templateUrl: './review-create.component.html',
-  styleUrls: ['./review-create.component.css']
+  styleUrls: ['./review-create.component.scss']
 })
 export class ReviewCreateComponent implements OnInit {
   reviewForm: FormGroup;
