@@ -1,0 +1,184 @@
+@import '../../../styles/variables';
+
+#sidebar {
+    display: none;
+}
+
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    z-index: 9999;
+    
+    &-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        position: fixed;
+        width: 100%;
+        padding: 1rem;
+        top: 0; left: 0;
+        margin: 0 auto;
+        transition: 1s;
+        background-color: transparent;
+        // overflow: hidden;
+        
+        .logo {
+            .white {
+                display: none;
+            }
+        }
+
+        .logo a:hover {
+            opacity: 0.7;
+            transition: opacity 0.25s ease-in-out;
+        }
+
+        nav {
+            align-self: center;
+
+            ul {
+                display: flex;
+                padding: $sizing-ws-base / 3;
+                border-radius: $main-border-radius;
+                margin: 0;
+                
+                li {
+                    margin-right: $sizing-ws-base * 2;
+                    list-style: none;
+                    position: relative;
+                    
+                    a {
+                        color: rgb(0, 0, 0);
+                        text-decoration: none;
+                    }
+
+                    a:hover {
+                        padding-bottom: 0.7rem;
+                        border-bottom: 2px solid rgb(255, 255, 255);
+                    }
+                }
+            }
+        }
+    }
+
+    &-inner.black {
+        background: rgba(59, 63, 81, 0.8);
+        box-shadow: 0px 0px 16px rgb(0, 0, 0);
+        z-index: 9999;
+        
+        .logo {
+            .black {
+                display: none;
+            }
+
+            .white {
+                display: inline;
+            }
+        }
+
+        nav {
+            ul {
+                li {
+                    a {
+                        color: rgb(255, 255, 255);
+                        // transition: 1s;
+                    }
+                }
+            }
+        }
+    }
+}
+
+@media screen and (max-width: 800px) {
+    .site-header-inner {
+        display: none;
+    }
+
+    #sidebar {
+        display: flex;
+        position: absolute;
+        flex: 0 0 auto;
+        font-size: 1.7em;
+    }
+
+    .sidebar {
+        padding: 1.5rem;
+        overflow: hidden;
+
+        .open-icon {
+            font-size: 1.5em;
+            position: absolute;
+            top: 2.3rem; left: 0;
+            background: url('../../../../assets/icons/bars-solid.svg') no-repeat;
+            width: 3rem;
+            height: 3rem;
+            margin-top: 0.5rem;
+            margin-left: 0.5rem;
+        }
+        
+        & > a i {
+            color: $color-navigation-text;
+            font-size: 2em;
+        }
+        
+        a i {
+            padding-right: 1rem;
+            color: $color-navigation-text;
+        }
+
+        .sidebar-container {
+            height: 100%;
+            width: 0;
+            position: fixed;
+            top: 0; left: 0;
+            z-index: 100;
+            background: rgba(0, 0, 0, 0.7);
+            overflow-x: hidden;
+            padding-top: 8rem;
+            transition: 0.4s;
+    
+            .close-icon {
+                position: absolute;
+                top: 0; right: 0.5rem;
+                margin: 1rem;
+
+                background: url('../../../../assets/icons/times-solid.svg') no-repeat;
+                width: 3rem;
+                height: 3rem;
+            }
+    
+            ul {
+                justify-content: center;
+                align-items: center;
+    
+                li {
+                    list-style: none;
+        
+                    a {
+                        img {
+                            width: $icon-size * 2 + $icon-size * 0.8;
+                            height: $icon-size * 2;
+                            vertical-align: middle;
+                            padding: 0 0.5rem 0.5rem 0;
+                        }
+
+                        display: block;
+                        padding: 1rem 0;
+                        font-size: 1.2em;
+                        text-decoration: none;
+                        color: $color-navigation-text;
+                    }
+                }
+    
+                li:hover,
+                li:focus {
+                    background-color: rgb(202, 202, 202);
+                    transition: background-color 0.2s ease-in-out;
+                }
+            }
+        }
+    }
+}

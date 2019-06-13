@@ -1,0 +1,50 @@
+<header class="site-header">
+  <section id="sidebar" class="sidebar">
+    <span id="slide">
+      <label>
+        <a class="open-icon" id="open-icon" (click)="openSidebar()"></a>
+      </label>
+    </span>
+    <section id="sidebar-container" class="sidebar-container">
+        <a class="close-icon" (click)="closeSidebar()"></a>
+      <nav>
+        <ul>
+          <li>
+            <a routerLink="/home"><img src="../../../../assets/icons/home-solid.svg">Home</a>
+          </li>
+          <li>
+            <a routerLink="/signup"><img src="../../../../assets/icons/user-solid.svg">Sign up</a>
+          </li>
+          <li *ngIf="authService.isAdmin()">
+            <a routerLink="/admin/fragrance/create"><img src="../../../../assets/icons/spray-can-solid.svg">Create</a>
+          </li>
+          <li *ngIf="authService.isAuthenticated()">
+            <a routerLink="/order/myOrders">My Orders</a>
+          </li>
+          <li *ngIf="!authService.isAuthenticated()">
+            <a routerLink="/signin"><img src="../../../../assets/icons/user-solid.svg">Log in</a>
+          </li>
+          <li *ngIf="authService.isAuthenticated()">
+            <a (click)="logout()" class="logout-link"><img src="../../../../assets/icons/sign-out-alt-solid.svg">Logout</a>
+          </li>
+        </ul>
+      </nav>
+    </section>
+  </section>
+  <section class="site-header-inner" appScroll>
+    <section class="logo">
+      <a routerLink="/home" class="black"><img src="../../../../assets/images/blackLogo.png" alt="fragrance-logo"></a>
+      <a routerLink="/home" class="white"><img src="../../../../assets/images/whiteLogo.png" alt="fragrance-logo"></a>
+    </section>
+    <nav>
+      <ul>
+        <li><a routerLink="/home">Home</a></li>
+        <li><a routerLink="/signup">Sign up</a></li>
+        <li *ngIf="authService.isAuthenticated()"><a routerLink="/order/myOrders">My Orders</a></li>
+        <li *ngIf="authService.isAdmin()"><a routerLink="/admin/fragrance/create">Create</a></li>
+        <li *ngIf="!authService.isAuthenticated()"><a routerLink="/signin">Log in</a></li>
+        <li *ngIf="authService.isAuthenticated()"><a (click)="logout()" class="logout-link">Logout</a></li>
+      </ul>
+    </nav>
+  </section>
+</header>

@@ -4,10 +4,9 @@ import { Directive, ElementRef, Renderer2, HostListener } from '@angular/core';
   selector: '[appScroll]'
 })
 export class ScrollDirective {
-
   constructor(
     private element: ElementRef,
-    private renderer: Renderer2,
+    private renderer: Renderer2
   ) { }
 
   @HostListener('window:scroll')
