@@ -1,9 +1,17 @@
+@import '../../../styles/variables';
+
 footer {
   color: white;
   text-align: center;
-  font-size: 20px;
+  font-size: 1rem;
   background-color: #3b3f51;
   padding: 1rem;
+
+  img {
+    width: $icon-size * 1.2;
+    height: $icon-size * 1.2;
+    padding-bottom: 0.2rem;
+  }
 }
 
 .footer-year {
