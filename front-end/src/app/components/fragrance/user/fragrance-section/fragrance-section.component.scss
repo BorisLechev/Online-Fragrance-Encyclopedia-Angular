@@ -1,14 +1,25 @@
-.home-fragrance-section {
-  margin-top: 40px;
-  margin-bottom: 40px;
-  margin-left: 40px;
-  margin-right: 40px;
-  padding: 0;
-  box-sizing: border-box;
-}
+@import '../../../../styles/variables';
 
 form {
   display: flex;
   align-items: center;
   justify-content: center;
+  margin-top: $sizing-ws-base;
+
+  img {
+    width: $icon-size;
+    height: $icon-size;
+  }
+}
+
+.home-fragrance-section {
+  margin: $sizing-ws-base * 2.3;
+
+  .row {
+    justify-content: space-between;
+  }
+
+  @media screen and (max-width: 800px) {
+    padding: 5rem;
+  }
 }

@@ -2,6 +2,7 @@ import { Component, OnInit, OnDestroy } from '@angular/core';
 import { Subscription } from 'rxjs';
 import FragranceCard from 'src/app/components/shared/models/FragranceCard';
 import { FragranceService } from 'src/app/core/services/fragrance/fragrance.service';
+import FragranceModel from 'src/app/components/shared/models/Fragrance';
 
 @Component({
   selector: 'app-fragrance-section',
@@ -12,8 +13,8 @@ export class FragranceSectionComponent implements OnInit, OnDestroy {
   // fragrances$: Observable<FragranceCard[]>;
   private fragrancesToView: FragranceCard[];
   private fragrances: FragranceCard[];
-  private fragrances$: Subscription
-  private typedFragrance: string = '';
+  private fragrances$: Subscription;
+  private typedFragrance: string;
 
   constructor(private fragranceService: FragranceService) { }
 

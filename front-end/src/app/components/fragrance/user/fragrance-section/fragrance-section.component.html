@@ -1,7 +1,11 @@
-<form class="form-inline md-form form-sm mt-0" (submit)="$event.preventDefault()">
-  <i class="fas fa-search" aria-hidden="true"></i>
+<form class="form-inline md-form form-sm" (submit)="$event.preventDefault()">
+  <label for="search-input">
+    <img src="../../../../../assets/icons/search-solid.svg">
+  </label>
+  
   <input 
      class="form-control form-control-sm ml-3 w-75 col-lg-4"
+     id="search-input"
      type="text"
      placeholder="Search a fragrance..."
      aria-label="Search"
@@ -11,12 +15,12 @@
 
 <main>
   <section class="home-fragrance-section">
-    <div class="row">
-      <div *ngFor="let fragrance of fragrancesToView">
+    <section class="row">
+      <article *ngFor="let fragrance of fragrancesToView">
 
         <app-fragrance-card [fragrance]="fragrance"></app-fragrance-card>
 
-      </div>
-    </div>
+      </article>
+    </section>
   </section>
 </main>
