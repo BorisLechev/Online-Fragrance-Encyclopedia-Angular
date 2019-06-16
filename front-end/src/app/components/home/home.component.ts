@@ -1,6 +1,6 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
-import { FragranceService } from 'src/app/core/services/fragrance/fragrance.service';
 import { Subscription } from 'rxjs';
+import { FragranceService } from 'src/app/core/services/fragrance/fragrance.service';
 import { AuthService } from 'src/app/core/services/auth/auth.service';
 
 @Component({
@@ -14,7 +14,10 @@ export class HomeComponent implements OnInit, OnDestroy {
   private getFragrancesNumber$: Subscription;
   private getAllUsersNumber$: Subscription;
 
-  constructor(private fragranceService: FragranceService, private authService: AuthService) { }
+  constructor(
+    private fragranceService: FragranceService,
+    private authService: AuthService
+  ) { }
 
   ngOnInit() {
     this.getFragrancesNumber$ = this.fragranceService.getFragrancesNumber().subscribe((data) => {
