@@ -1,36 +1,38 @@
-<article class="fragrance-card-external">
-  <div class="fragrance-card-inner">
-    <div class="fragrance-card">
-      <a (click)="fragranceDetails()"
-         class="fragrance-card-link">
+<a (click)="fragranceDetails()">
+  <article class="fragrance-card">
+    <section class="media">
+      <div class="image-container">
         <img class="fragrance-card-picture" src="{{fragrance.imageUrl}}" alt="fragrance-image" />
-
-        <div class="fragrance-card-data">
-          <span class="fragrance-card-title">{{fragrance.name}}</span>
-        </div>
-        <div *ngIf="authService.isAdmin()" class="fragrance-card-footer">
-          <button class="fragrance-card-button-edit btn" (click)="editFragrance()">
-              <i class="far fa-edit"></i>
+      </div>
+    </section>
+    <section class="card-content">
+      <span class="fragrance-name">{{fragrance.name}}</span>
+    </section>
+    <section class="card-footer">
+      <section *ngIf="!authService.isAdmin()" class="buttons user">
+        <a (click)="addToCart()">
+          <button type="submit" class="button-details btn">
+            <img src="../../../../../assets/icons/shopping-cart-solid.svg">
           </button>
-          <a routerLink="/home">
-            <button type="submit" class="fragrance-card-button-delete btn" (click)="deleteFragrance(fragrance._id)">
-              <i class="far fa-trash-alt"></i>
-            </button>
-          </a>
-        </div>
-        <div *ngIf="!authService.isAdmin()" class="fragrance-card-footer">
-          <a routerLink="['/user/fragrance/details/', fragrance._id]">
-            <button type="submit" class="fragrance-card-button-details btn">
-              <i class="fas fa-info"></i>
-            </button>
-          </a>
-          <a routerLink="['/user/fragrance/details/', fragrance._id]">
-            <button type="submit" class="fragrance-card-button-comment btn">
-              <i class="far fa-comments"></i>
-            </button>
-          </a>
-        </div>
-      </a>
-    </div>
-  </div>
-</article>
+        </a>
+        <a routerLink="['/user/fragrance/details/', fragrance._id]">
+          <button type="submit" class="button-comment btn">
+            <img src="../../../../../assets/icons/comments-solid.svg">
+          </button>
+        </a>
+      </section>
+      <section *ngIf="authService.isAdmin()" class="buttons admin">
+        <a>
+          <button class="button-edit btn" (click)="editFragrance()">
+              <img src="../../../../../assets/icons/edit-regular.svg">
+          </button>
+        </a>
+        <a routerLink="/home">
+          <button type="submit" class="button-delete btn" (click)="deleteFragrance(fragrance._id)">
+            <img src="../../../../../assets/icons/trash-alt-regular.svg">
+          </button>
+        </a>
+      </section>
+    </section>
+  </article>
+</a>
