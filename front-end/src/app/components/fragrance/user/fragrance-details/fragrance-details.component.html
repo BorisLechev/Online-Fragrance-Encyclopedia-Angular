@@ -1,92 +1,80 @@
-<main>
-  <div class="fragrance-details-wrapper">
-    <section class="fragrance-section">
-      <div class="picture-wrapper">
-        <img src="{{fragrance.imageUrl}}"
-             alt={{fragrance.name}} />
-      </div>
-      <div class="data-wrapper-data">
-        <h2 class="fragrance-title">{{fragrance.name}}</h2>
-        <p class="fragrance-type-data">{{fragrance.fragranceType}} {{fragrance.bottleSize}} ml</p>
-        <p>
-          {{fragrance.description}}
-        </p>
-        <p>
-          <button class="btn btn-primary btn-sm ng-star-inserted"
-                  *ngIf="!fragrance.likes.includes(authService.getUsername())"
-                  (click)="onLikeButtonClick()">
-            <i class="fas fa-thumbs-up"></i>
-          </button>
-          <button class="btn btn-primary btn-sm ng-star-inserted"
-                  *ngIf="fragrance.likes.includes(authService.getUsername())"
-                  (click)="onUnlikeButtonClick()">
-            <i class="fas fa-thumbs-down"></i>
-          </button>
-        </p>
-      </div>
-      <div class="data-wrapper-ingredients">
-        <h2 class="fragrance-title">Ingredients</h2>
-        <div>
-          <dl class="dl-ingredients">
-            <div class="ingredients-info-wrapper">
-              <dt class="ingredients-info-topic-wrapper">
-                <div class="ingredients-info-topic-div-wrapper">
-                  <span class="info-topic">Base Notes</span>
-                </div>
-              </dt>
-              <dd class="info-dd">{{fragrance.baseNotes.join(", ")}}</dd>
-            </div>
-            <div class="ingredients-info-wrapper">
-              <dt class="ingredients-info-topic-wrapper">
-                <div class="ingredients-info-topic-div-wrapper">
-                  <span class="info-topic">Middle Notes</span>
-                </div>
-              </dt>
-              <dd class="info-dd">{{fragrance.middleNotes.join(", ")}}</dd>
-            </div>
-            <div class="ingredients-info-wrapper">
-              <dt class="ingredients-info-topic-wrapper">
-                <div class="ingredients-info-topic-div-wrapper">
-                  <span class="info-topic">Top Notes</span>
-                </div>
-              </dt>
-              <dd class="info-dd">{{fragrance.topNotes.join(", ")}}</dd>
-            </div>
-            <div class="ingredients-info-wrapper">
-              <dt class="ingredients-info-topic-wrapper">
-                <div class="ingredients-info-topic-div-wrapper">
-                  <span class="info-topic">Fragrance Category</span>
-                </div>
-              </dt>
-              <dd class="info-dd">{{fragrance.fragranceCategory.join(", ")}}</dd>
-            </div>
-            <div class="ingredients-info-wrapper">
-              <dt class="ingredients-info-topic-wrapper">
-                <div class="ingredients-info-topic-div-wrapper">
-                  <span class="info-topic">Sex</span>
-                </div>
-              </dt>
-              <dd class="info-dd">{{fragrance.sex}}</dd>
-            </div>
-            <div class="ingredients-info-wrapper">
-              <dt class="ingredients-info-topic-wrapper">
-                <div class="ingredients-info-topic-div-wrapper">
-                  <span class="info-topic">Likes</span>
-                </div>
-              </dt>
-              <dd class="info-dd">{{fragrance.likes.length}}</dd>
-            </div>
-          </dl>
-        </div>
-      </div>
+<main class="fragrance-details">
+  <section class="page-container">
+    <section class="image-container">
+        <img src="{{fragrance.imageUrl}}" alt={{fragrance.name}} />
     </section>
-  </div>
+    <section class="content">
+      <header>
+        <h3 class="fragrance-name">{{fragrance.name}}</h3>
+        <p class="fragrance-type-data">{{fragrance.fragranceType}} {{fragrance.bottleSize}} ml</p>
+      </header>
+      <main>
+        <p class="fragrance-description">{{fragrance.description}}</p>
+        <button class="btn btn-primary btn-sm"
+        *ngIf="!fragrance.likes.includes(authService.getUsername())"
+        (click)="onLikeButtonClick()">
+        <img src="../../../../../assets/icons/thumbs-up-solid.svg">
+        </button>
+        <button class="btn btn-primary btn-sm"
+        *ngIf="fragrance.likes.includes(authService.getUsername())"
+        (click)="onUnlikeButtonClick()">
+        <img src="../../../../../assets/icons/thumbs-down-solid.svg">
+        </button>
+      </main>
+    </section>
+    <aside class="ingredients-container">
+      <header>
+        <h3 class="ingredients-title">Ingredients</h3>
+      </header>
+      <main>
+        <dl class="ingredients-inner-container">
+          <dt class="ingredients-title-container">
+            <h6 class="section-title">Top Notes</h6>
+          </dt>
+          <dd class="ingredients">{{fragrance.topNotes.join(", ")}}</dd>
+        </dl>
+        <dl class="ingredients-inner-container">
+          <dt class="ingredients-title-container">
+            <h6 class="section-title">Middle Notes</h6>
+          </dt>
+          <dd class="ingredients">{{fragrance.middleNotes.join(", ")}}</dd>
+        </dl>
+        <dl class="ingredients-inner-container">
+          <dt class="ingredients-title-container">
+            <h6 class="section-title">Base Notes</h6>
+          </dt>
+          <dd class="ingredients">{{fragrance.baseNotes.join(", ")}}</dd>
+        </dl>
+        <dl class="ingredients-inner-container">
+          <dt class="ingredients-title-container">
+            <h6 class="section-title">Fragrance Category</h6>
+          </dt>
+          <dd class="ingredients">{{fragrance.fragranceCategory.join(", ")}}</dd>
+        </dl>
+        <dl class="ingredients-inner-container">
+          <dt class="ingredients-title-container">
+            <h6 class="section-title">Scent</h6>
+          </dt>
+          <dd class="ingredients">{{fragrance.sex}}</dd>
+        </dl>
+        <dl class="ingredients-inner-container">
+          <dt class="ingredients-title-container">
+            <h6 class="section-title">Likes</h6>
+          </dt>
+          <dd class="ingredients">{{fragrance.likes.length}}</dd>
+        </dl>
+      </main>
+    </aside>
+  </section>
+
   <app-review-create class="review-create"
-                     [id]="fragrance._id"
-                     (createReviewEmitter)="submitReview($event)"></app-review-create>
+    [id]="fragrance._id"
+    (createReviewEmitter)="submitReview($event)">
+  </app-review-create>
+
   <app-review-list *ngFor="let review of (reviews$ | async)"
-                   [review]="review"
-                   [id]="fragrance._id"
-                   (deleteReviewEmitter)="deleteReview($event)">
+    [review]="review"
+    [id]="fragrance._id"
+    (deleteReviewEmitter)="deleteReview($event)">
   </app-review-list>
 </main>

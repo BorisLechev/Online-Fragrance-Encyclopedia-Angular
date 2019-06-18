@@ -1,149 +1,171 @@
-body {
-  font-family: Circular, -apple-system, BlinkMacSystemFont, Roboto, Helvetica Neue, sans-serif;
-  margin: 0;
-  padding: 0;
-}
+@import '../../../../styles/variables';
 
-.data-wrapper-data {
-  flex: 0 0 33.333333%;
-  max-width: 33.333333%;
-  position: relative;
-  width: 100%;
-  min-height: 1px;
-  padding-right: 15px;
-  padding-left: 40px;
-  box-sizing: border-box;
-}
-
-.data-wrapper-ingredients {
-  flex: 0 0 33.333333%;
-  max-width: 33.333333%;
-  position: relative;
-  width: 100%;
-  min-height: 1px;
-  padding-right: 15px;
-  padding-left: 100px;
-  box-sizing: border-box;
-}
-
-.fragrance-title {
-  box-sizing: border-box;
-  font-size: 1.75rem;
-  /* display: block; */
-  cursor: text;
-  color: rgb(0, 0, 0);
-  display: flex;
-  -webkit-box-align: center;
-  align-items: center;
-  -webkit-box-pack: justify;
-  justify-content: space-between;
-  font-weight: bold;
-  flex-basis: 100%;
-  text-align: left;
-  line-height: 1.18;
-  padding: 0px;
-}
-
-dl {
-  margin-block-start: 1em;
-  margin-block-end: 1em;
-  margin-inline-start: 0px;
-  margin-inline-end: 0px;
-}
-
-.dl-ingredients {
-  font-size: 0.9rem;
-  line-height: 1.5;
-  display: flex;
-  flex-wrap: wrap;
-}
-
-.ingredients-info-wrapper {
-  width: 100%;
-  padding-right: 40px;
-}
-
-.ingredients-info-topic-wrapper {
-  font-weight: 300;
-  margin-top: 1rem;
-}
-
-.ingredients-info-topic-div-wrapper {
-  display: inline;
-}
-
-.info-topic {
-  font-weight: bold;
-  color: rgb(0, 0, 0);
-  display: inline-block;
-  cursor: help;
-  text-decoration: none;
-  border-bottom: 1px dashed rgb(0, 0, 0);
-}
-
-.info-dd {
-  margin: 0;
-  padding: 0;
-}
-
-main {
+.fragrance-details {
   display: block;
-  box-sizing: border-box;
-  padding-top: 5em;
-  background-color: #9DB8CD;
-}
+  padding-top: $sizing-ws-base * 3 + $sizing-ws-base / 3;
 
-.fragrance-details-wrapper {
-  max-width: 1200px;
-  width: 100%;
-  padding-right: 15px;
-  padding-left: 15px;
-  margin-right: auto;
-  margin-left: auto;
-}
+  .page-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 4rem auto 0 auto;
+    max-width: 1200px;
+    width: 100%;
 
-.fragrance-section {
-  display: flex;
-  flex-wrap: wrap;
-  margin-right: -15px;
-  margin-left: -15px;
-  margin-top: 2em;
-  box-sizing: border-box;
-}
+    .image-container {
+      flex: 1 1 22rem;
+      max-width: 22rem;
+      position: relative;
+      width: 100%;
+      padding-right: $sizing-ws-base + $sizing-ws-base / 3;
+    
+      img {
+        width: 100%;
+        height: auto;
+      }
 
-.picture-wrapper {
-  flex: 0 0 33.333333%;
-  max-width: 33.333333%;
-  position: relative;
-  width: 100%;
-  min-height: 1px;
-  padding-right: 15px;
-  padding-left: 15px;
-}
+      @media screen and (max-width: 1040px) {
+        flex: 1 1 19rem;
+        max-width: 19rem;
+      }
 
-img {
-  width: 100%;
-  height: 100%;
-  vertical-align: middle;
-  border-style: none;
-  box-sizing: border-box;
-}
+      @media screen and (max-width: 900px) {
+        flex: 1 1 17rem;
+        max-width: 17rem;
+      }
+      // 800
+      @media screen and (max-width: 700px) {
+        // flex: 1 1 15rem;
+        // max-width: 15rem;
+        flex: 1 1 20rem;
+        max-width: 20rem;
+      }
+    }
 
-p {
-  margin-top: 0;
-  margin-bottom: 1rem;
-  display: block;
-  margin-block-start: 1em;
-  margin-block-end: 1em;
-  margin-inline-start: 0px;
-  margin-inline-end: 0px;
-  box-sizing: border-box;
-}
+    .content {
+      flex: 1 1 23rem;
+      max-width: 23rem;
+      position: relative;
+      padding: 0 $sizing-ws-base * 2;
 
-.fragrance-type-data {
-  font-size: 1.1rem;
-  font-weight: 300;
-  margin-bottom: 0.5rem;
-  line-height: 1.5;
-  margin: 0 0 1.3em;
+      .fragrance-name {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-basis: 100%;
+        cursor: text;
+        text-align: left;
+        font-weight: bold;
+        line-height: 1.18;
+      }
+
+      .fragrance-type-data {
+        margin: 0 0 1.3em;
+        font-size: 1.1rem;
+        font-weight: 300;
+        margin-bottom: $sizing-ws-base / 3;
+        line-height: 1.5;
+      }
+
+      img {
+        width: $icon-size * 0.9;
+        height: $icon-size * 0.9;
+        vertical-align: middle;
+      }
+
+      @media screen and (max-width: 1040px) {
+        flex: 1 1 23rem;
+        max-width: 23rem;
+        padding: 0;
+      }
+
+      @media screen and (max-width: 900px) {
+        flex: 1 1 21rem;
+        max-width: 21rem;
+        padding: 0;
+      }
+
+      @media screen and (max-width: 800px) {
+        flex: 1 1 15rem;
+        max-width: 15rem;
+        padding: $sizing-ws-base - $sizing-ws-base / 3;
+        padding-top: 0;
+      }
+      //dobaven flex
+      @media screen and (max-width: 700px) {
+        flex: 1 1 23rem;
+        max-width: 23rem;
+        padding: $sizing-ws-base * 2;
+        text-align: center;
+
+        .fragrance-name {
+          text-align: center;
+        }
+      }
+    }
+
+    .ingredients-container {
+      flex: 1 1 16rem;
+      max-width: 16rem;
+      position: relative;
+      width: 100%;
+      padding-right: $sizing-ws-base - $sizing-ws-base / 3;
+      padding-left: $sizing-ws-base * 3;
+
+      .ingredients-title {
+        font-weight: bold;
+      }
+
+      .ingredients-inner-container {
+        flex-wrap: wrap;
+        width: 100%;
+        font-size: 0.9em;
+
+        .section-title {
+          display: inline-block;
+          font-weight: bold;
+          cursor: help;
+          border-bottom: 1px dashed rgb(0, 0, 0);
+        }
+      }
+
+      @media screen and (max-width: 1040px) {
+        padding-right: 0;
+        padding-left: $sizing-ws-base * 3 - $sizing-ws-base / 3;
+      }
+
+      @media screen and (max-width: 900px) {
+        flex: 1 1 14rem;
+        max-width: 14rem;
+        padding-left: $sizing-ws-base * 2;
+      }
+
+      @media screen and (max-width: 800px) {
+        flex: 1 1 10rem;
+        max-width: 10rem;
+      }
+
+      @media screen and (max-width: 700px) {
+        flex: 1 1 23rem;
+        max-width: 23rem;
+        padding: 0 $sizing-ws-base * 2;
+
+        .ingredients-title {
+          text-align: center;
+        }
+        
+        main {
+          text-align: center;
+        }
+      }
+    }
+
+    @media screen and (max-width: 800px) {
+      margin-top: $sizing-ws-base;
+    }
+
+    @media screen and (max-width: 700px) {
+      margin-bottom: $sizing-ws-base + $sizing-ws-base / 3;
+    }
+  }
 }

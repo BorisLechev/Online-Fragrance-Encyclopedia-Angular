@@ -13,7 +13,7 @@ import { AuthService } from 'src/app/core/services/auth/auth.service';
   styleUrls: ['./fragrance-details.component.scss']
 })
 export class FragranceDetailsComponent implements OnInit, OnDestroy {
-  private fragrance: FragranceModel[];
+  private fragrance: any;
   private fragrances$: Subscription;
   private reviews$: Observable<ReviewInfo[]>;
   private review$: Subscription;
@@ -57,12 +57,20 @@ export class FragranceDetailsComponent implements OnInit, OnDestroy {
 
   onLikeButtonClick() {
     this.fragranceService.likeFragrance(this.id, this.authService.getUsername());
-    this.router.navigate([`/user/fragrance/details/${this.id}`]);
+    this.fragrances$ = this.fragranceService
+    .getDetails(this.id)
+    .subscribe((data) => {
+      this.fragrance = data['fragrance'];
+    });
   }
 
   onUnlikeButtonClick() {
     this.fragranceService.unlikeFragrance(this.id, this.authService.getUsername());
-    this.router.navigate([`/user/fragrance/details/${this.id}`]);
+    this.fragrances$ = this.fragranceService
+    .getDetails(this.id)
+    .subscribe((data) => {
+      this.fragrance = data['fragrance'];
+    });
   }
 
   loadReviews() {
