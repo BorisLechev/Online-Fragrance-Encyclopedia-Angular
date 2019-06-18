@@ -1,16 +1,10 @@
 .review-container {
-  background-color: #9DB8CD;
-  padding-left: 87px;
-  padding-top: 20px;
-  width: 101.1%;
-}
-
-button {
-  background-color: #3B3F51;
-  cursor: not-allowed;
-}
-
-.card {
-  margin-top: 10px;
-  margin-bottom: 10px;
+  display: inline-block;
+  width: 70%;
+  margin: 2rem 0 2rem 4.8rem;
+  
+  button {
+    background-color: rgb(59, 63, 81);
+    cursor: not-allowed;
+  }
 }
