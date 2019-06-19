@@ -1,20 +1,18 @@
-<div class="col-md-8 review-style">
-  <div class="card text-black bg-light">
-    <div class="card-body">
-      <blockquote class="card-blockquote">
-        <p class="h6">{{review.content}}</p>
-        <button class="btn btn-danger float-right btn-sm custom-button"
-                *ngIf="authService.isAdmin() || review.creatorUsername === authService.getUsername()"
-                (click)="deleteReview(review._id)">
-          <i class="far fa-trash-alt"></i>
-        </button>
-          <footer class="review-footer">
-        <cite class="text-capitalize footer-color">"{{review.creatorUsername}}"</cite>
-        <span class="review-date footer-color">
-          {{review.lastModified | date:'medium'}}
-        </span>
-        </footer>
-      </blockquote>
-    </div>
-  </div>
-</div>
+<article class="comment-card-container col-md-8 review-style text-black">
+  <main>
+    <p class="comment">{{review.content}}</p>
+    <button class="btn btn-danger float-right btn-sm custom-button"
+      *ngIf="authService.isAdmin() || review.creatorUsername === authService.getUsername()"
+      (click)="deleteReview(review._id)">
+      <img src="../../../../../assets/icons/trash-alt-regular.svg">
+    </button>
+  </main>
+  <footer class="comment-footer">
+    <cite class="text-capitalize footer-color">
+      "{{review.creatorUsername}}"
+    </cite>
+    <span class="review-date footer-color">
+      {{review.lastModified | date:'medium'}}
+    </span>
+  </footer>
+</article>
