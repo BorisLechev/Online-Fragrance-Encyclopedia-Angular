@@ -277,7 +277,7 @@ router.post('/like/:id', authCheck, (req, res) => {
             message: 'Fragrance liked successfully.',
             isValid: true,
             data: likedFragrance
-          })
+          });
         })
         .catch((err) => {
           console.log(err);
