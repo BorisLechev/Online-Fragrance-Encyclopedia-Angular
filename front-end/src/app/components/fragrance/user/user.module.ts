@@ -5,12 +5,14 @@ import { FragranceDetailsComponent } from './fragrance-details/fragrance-details
 import { ReviewCreateComponent } from './review-create/review-create.component';
 import { ReviewListComponent } from './review-list/review-list.component';
 import { UserFragranceRoutingModule } from './user-routing.module';
+import { ShoppingCartComponent } from './shopping-cart/shopping-cart.component';
 
 @NgModule({
   declarations: [
     FragranceDetailsComponent,
     ReviewCreateComponent,
     ReviewListComponent,
+    ShoppingCartComponent,
   ],
   imports: [
     CommonModule,
