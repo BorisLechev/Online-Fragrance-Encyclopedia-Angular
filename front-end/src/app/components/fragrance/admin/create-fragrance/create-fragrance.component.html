@@ -1,169 +1,167 @@
-<div class="wrapper-create">
-  <div class="container">
-    <div class="row">
-      <div class="col-lg-4"></div>
-      <div class="col-lg-4 middle">
-        <h1>Create Fragrance</h1>
-        <form [formGroup]="form" (submit)="createFragrance()">
-          <div class="form-group input-group">
-            <div class="input-group-prepend">
-              <span class="input-group-text"> <i class="fas fa-spray-can"></i> </span>
-            </div>
-            <input class="form-control" placeholder="Name" formControlName="name">
-          </div>
-          <div class="alert alert-danger" *ngIf="f.name.touched && f.name.errors?.required">
-            This field is required
-          </div>
-          <div class="alert alert-danger" *ngIf="f.name.errors?.pattern">
-            Name must start with capital letter and to be at least 3 characters in length
-          </div>
-          <div class="form-group input-group">
-            <div class="input-group-prepend">
-              <span class="input-group-text"> <i class="fas fa-tag"></i> </span>
-            </div>
-            <select class="form-control" formControlName="fragranceType">
-              <option value="" disabled selected>Select one of the fragrance types below</option>
-              <option value="{{type}}" *ngFor="let type of fragranceTypeArray">{{type}}</option>
-            </select>
-          </div>
-          <div class="alert alert-danger" *ngIf="f.fragranceType.touched && f.fragranceType.errors?.required">
-            This field is required
-          </div>
-          <div class="form-group input-group">
-            <div class="input-group-prepend">
-              <span class="input-group-text"> <i class="fas fa-leaf"></i> </span>
-            </div>
-            <input class="form-control" placeholder="Base notes" formControlName="baseNotes">
-          </div>
-          <div class="alert alert-danger" *ngIf="f.baseNotes.touched && f.baseNotes.errors?.required">
-            This field is required
-          </div>
-          <div class="alert alert-danger" *ngIf="f.baseNotes.errors?.pattern">
-            The notes must splitted by comma and whitespace
-          </div>
-          <div class="form-group input-group">
-            <div class="input-group-prepend">
-              <span class="input-group-text"> <i class="fas fa-leaf"></i> </span>
-            </div>
-            <input class="form-control" placeholder="Middle notes" formControlName="middleNotes">
-          </div>
-          <div class="alert alert-danger" *ngIf="f.middleNotes.touched && f.middleNotes.errors?.required">
-            This field is required
-          </div>
-          <div class="alert alert-danger" *ngIf="f.middleNotes.errors?.pattern">
-            The notes must splitted by comma and whitespace
-          </div>
-          <div class="form-group input-group">
-            <div class="input-group-prepend">
-              <span class="input-group-text"> <i class="fas fa-leaf"></i> </span>
-            </div>
-            <input class="form-control" placeholder="Top notes" formControlName="topNotes">
-          </div>
-          <div class="alert alert-danger" *ngIf="f.topNotes.touched && f.topNotes.errors?.required">
-            This field is required
-          </div>
-          <div class="alert alert-danger" *ngIf="f.topNotes.errors?.pattern">
-            The notes must splitted by comma and whitespace
-          </div>
-          <div class="form-group input-group">
-            <div class="input-group-prepend">
-              <span class="input-group-text"> <i class="fas fa-venus-mars"></i> </span>
-            </div>
-            <select class="form-control" formControlName="sex">
-              <option value="" disabled selected>Select one of options below</option>
-              <option value="{{sex}}" *ngFor="let sex of sexArray">{{sex}}</option>
-            </select>
-          </div>
-          <div class="alert alert-danger" *ngIf="f.sex.touched && f.sex.errors?.required">
-            This field is required
-          </div>
-          <div class="form-group input-group">
-            <div class="input-group-prepend">
-              <span class="input-group-text"> <i class="fas fa-clipboard-list"></i> </span>
-            </div>
-            <select class="form-control" multiple formControlName="fragranceCategory">
-              <option value="" disabled selected>Ctrl+click for more than one fragrance category</option>
-              <option class="aromatic-option">Aromatic Group</option>
-              <option value="{{category}}" *ngFor="let category of fragranceCategoryAromatic">{{category}}</option>
-              <option class="chypre-option">Chypre Group</option>
-              <option value="{{category}}" *ngFor="let category of fragranceCategoryChypre">{{category}}</option>
-              <option class="citrus-option">Citrus Group</option>
-              <option value="{{category}}" *ngFor="let category of fragranceCategoryCitrus">{{category}}</option>
-              <option class="floral-option">Floral Group</option>
-              <option value="{{category}}" *ngFor="let category of fragranceCategoryFloral">{{category}}</option>
-              <option class="leather-option">Leather Group</option>
-              <option class="oriental-option">Oriental Group</option>
-              <option value="{{category}}" *ngFor="let category of fragranceCategoryOriental">{{category}}</option>
-              <option class="woody-option">Woody Group</option>
-              <option value="{{category}}" *ngFor="let category of fragranceCategoryWoody">{{category}}</option>
-            </select>
-          </div>
-          <div class="alert alert-danger" *ngIf="f.fragranceCategory.touched && f.fragranceCategory.errors?.required">
-              This field is required
-          </div>
-          <div class="form-group input-group">
-            <div class="input-group-prepend">
-              <span class="input-group-text"> <i class="fas fa-info-circle"></i> </span>
-            </div>
-            <input class="form-control" placeholder="Description" formControlName="description">
-          </div>
-          <div class="alert alert-danger" *ngIf="f.description.touched && f.description.errors?.required">
-            This field is required
-          </div>
-          <div class="alert alert-danger" *ngIf="f.description.errors?.minlength">
-            Must be at least 20 characters
-          </div>
-          <div class="alert alert-danger" *ngIf="f.description.errors?.maxlength">
-            Must be less than 1000 characters
-          </div>
-          <div class="form-group input-group">
-            <div class="input-group-prepend">
-              <span class="input-group-text"> <i class="fas fa-spray-can"></i> </span>
-            </div>
-            <input type="number" class="form-control" placeholder="Bootle Size" formControlName="bottleSize">
-          </div>
-          <div class="alert alert-danger" *ngIf="f.bottleSize.touched && f.bottleSize.errors?.required">
-            This field is required
-          </div>
-          <div class="alert alert-danger" *ngIf="f.bottleSize.errors?.min">
-            Must be at least 2 ml
-          </div>
-          <div class="alert alert-danger" *ngIf="f.bottleSize.errors?.max">
-            Must be less than 200 ml
-          </div>
-          <div class="form-group input-group">
-            <div class="input-group-prepend">
-              <span class="input-group-text"> <i class="fas fa-euro-sign"></i> </span>
-            </div>
-            <input type="number" class="form-control" placeholder="Price" formControlName="price">
-          </div>
-          <div class="alert alert-danger" *ngIf="f.price.touched && f.price.errors?.required">
-            This field is required
-          </div>
-          <div class="alert alert-danger" *ngIf="f.price.errors?.min">
-            Must be at least €10
-          </div>
-          <div class="alert alert-danger" *ngIf="f.price.errors?.max">
-            Must be less than €2M
-          </div>
-          <div class="form-group input-group">
-              <div class="input-group-prepend">
-                <span class="input-group-text"> <i class="fas fa-link"></i> </span>
-              </div>
-              <input class="form-control" placeholder="Image Url" formControlName="imageUrl">
-            </div>
-            <div class="alert alert-danger" *ngIf="f.imageUrl.touched && f.imageUrl.errors?.required">
-              This field is required
-            </div>
-            <div class="alert alert-danger" *ngIf="f.imageUrl.errors?.pattern">
-              Must start with https: and ends with .jpg or .png
-            </div>
-          <div class="form-group">
-            <button [disabled]="invalid" type="submit" class="btn btn-primary btn-block">Create</button>
-          </div>
-        </form>
-      </div>
-      <div class="col-lg-4"></div>
-    </div>
-  </div>
-</div>
+<section class="form-container row">
+  <section class="col-lg-4"></section>
+  <section class="col-lg-4 middle">
+    <header>
+      <h1>Create Fragrance</h1>
+    </header>
+    <form [formGroup]="form" (submit)="createFragrance()">
+      <section class="form-group input-group">
+        <section class="input-group-prepend">
+          <span class="input-group-text"><img src="../../../../../assets/icons/spray-can-black.svg"></span>
+        </section>
+        <input class="form-control" placeholder="Name" formControlName="name">
+      </section>
+      <section class="alert alert-danger" *ngIf="f.name.touched && f.name.errors?.required">
+        This field is required
+      </section>
+      <section class="alert alert-danger" *ngIf="f.name.errors?.pattern">
+        Name must start with capital letter and to be between 3 and 25 characters in length
+      </section>
+      <section class="form-group input-group">
+        <section class="input-group-prepend">
+          <span class="input-group-text"><img src="../../../../../assets/icons/tag-solid.svg"></span>
+        </section>
+        <select class="form-control" formControlName="fragranceType">
+          <option value="" disabled selected>Select one of the fragrance types below</option>
+          <option value="{{type}}" *ngFor="let type of fragranceTypeArray">{{type}}</option>
+        </select>
+      </section>
+      <section class="alert alert-danger" *ngIf="f.fragranceType.touched && f.fragranceType.errors?.required">
+        This field is required
+      </section>
+      <section class="form-group input-group">
+        <section class="input-group-prepend">
+          <span class="input-group-text"><img src="../../../../../assets/icons/leaf-solid.svg"></span>
+        </section>
+        <input class="form-control" placeholder="Base notes" formControlName="baseNotes">
+      </section>
+      <section class="alert alert-danger" *ngIf="f.baseNotes.touched && f.baseNotes.errors?.required">
+        This field is required
+      </section>
+      <section class="alert alert-danger" *ngIf="f.baseNotes.errors?.pattern">
+        The notes must splitted by comma and whitespace
+      </section>
+      <section class="form-group input-group">
+        <section class="input-group-prepend">
+          <span class="input-group-text"><img src="../../../../../assets/icons/leaf-solid.svg"></span>
+        </section>
+        <input class="form-control" placeholder="Middle notes" formControlName="middleNotes">
+      </section>
+      <section class="alert alert-danger" *ngIf="f.middleNotes.touched && f.middleNotes.errors?.required">
+        This field is required
+      </section>
+      <section class="alert alert-danger" *ngIf="f.middleNotes.errors?.pattern">
+        The notes must splitted by comma and whitespace
+      </section>
+      <section class="form-group input-group">
+        <section class="input-group-prepend">
+          <span class="input-group-text"><img src="../../../../../assets/icons/leaf-solid.svg"></span>
+        </section>
+        <input class="form-control" placeholder="Top notes" formControlName="topNotes">
+      </section>
+      <section class="alert alert-danger" *ngIf="f.topNotes.touched && f.topNotes.errors?.required">
+        This field is required
+      </section>
+      <section class="alert alert-danger" *ngIf="f.topNotes.errors?.pattern">
+        The notes must splitted by comma and whitespace
+      </section>
+      <section class="form-group input-group">
+        <section class="input-group-prepend">
+          <span class="input-group-text"><img src="../../../../../assets/icons/venus-mars-solid.svg"></span>
+        </section>
+        <select class="form-control" formControlName="sex">
+          <option value="" disabled selected>Select one of options below</option>
+          <option value="{{sex}}" *ngFor="let sex of sexArray">{{sex}}</option>
+        </select>
+      </section>
+      <section class="alert alert-danger" *ngIf="f.sex.touched && f.sex.errors?.required">
+        This field is required
+      </section>
+      <section class="form-group input-group">
+        <section class="input-group-prepend">
+          <span class="input-group-text"><img src="../../../../../assets/icons/clipboard-list-solid.svg"></span>
+        </section>
+        <select class="form-control" multiple formControlName="fragranceCategory">
+          <option value="" disabled selected>Ctrl+click for more than one fragrance category</option>
+          <option class="aromatic-option">Aromatic Group</option>
+          <option value="{{category}}" *ngFor="let category of fragranceCategoryAromatic">{{category}}</option>
+          <option class="chypre-option">Chypre Group</option>
+          <option value="{{category}}" *ngFor="let category of fragranceCategoryChypre">{{category}}</option>
+          <option class="citrus-option">Citrus Group</option>
+          <option value="{{category}}" *ngFor="let category of fragranceCategoryCitrus">{{category}}</option>
+          <option class="floral-option">Floral Group</option>
+          <option value="{{category}}" *ngFor="let category of fragranceCategoryFloral">{{category}}</option>
+          <option class="leather-option">Leather Group</option>
+          <option class="oriental-option">Oriental Group</option>
+          <option value="{{category}}" *ngFor="let category of fragranceCategoryOriental">{{category}}</option>
+          <option class="woody-option">Woody Group</option>
+          <option value="{{category}}" *ngFor="let category of fragranceCategoryWoody">{{category}}</option>
+        </select>
+      </section>
+      <section class="alert alert-danger" *ngIf="f.fragranceCategory.touched && f.fragranceCategory.errors?.required">
+          This field is required
+      </section>
+      <section class="form-group input-group">
+        <section class="input-group-prepend">
+          <span class="input-group-text"><img src="../../../../../assets/icons/info-circle-solid.svg"></span>
+        </section>
+        <input class="form-control" placeholder="Description" formControlName="description">
+      </section>
+      <section class="alert alert-danger" *ngIf="f.description.touched && f.description.errors?.required">
+        This field is required
+      </section>
+      <section class="alert alert-danger" *ngIf="f.description.errors?.minlength">
+        Must be at least 20 characters
+      </section>
+      <section class="alert alert-danger" *ngIf="f.description.errors?.maxlength">
+        Must be less than 1000 characters
+      </section>
+      <section class="form-group input-group">
+        <section class="input-group-prepend">
+          <span class="input-group-text"><img src="../../../../../assets/icons/spray-can-black.svg"></span>
+        </section>
+        <input type="number" class="form-control" placeholder="Bootle Size" formControlName="bottleSize">
+      </section>
+      <section class="alert alert-danger" *ngIf="f.bottleSize.touched && f.bottleSize.errors?.required">
+        This field is required
+      </section>
+      <section class="alert alert-danger" *ngIf="f.bottleSize.errors?.min">
+        Must be at least 2 ml
+      </section>
+      <section class="alert alert-danger" *ngIf="f.bottleSize.errors?.max">
+        Must be less than 200 ml
+      </section>
+      <section class="form-group input-group">
+        <section class="input-group-prepend">
+          <span class="input-group-text"><img src="../../../../../assets/icons/euro-sign-solid.svg"></span>
+        </section>
+        <input type="number" class="form-control" placeholder="Price" formControlName="price">
+      </section>
+      <section class="alert alert-danger" *ngIf="f.price.touched && f.price.errors?.required">
+        This field is required
+      </section>
+      <section class="alert alert-danger" *ngIf="f.price.errors?.min">
+        Must be at least €10
+      </section>
+      <section class="alert alert-danger" *ngIf="f.price.errors?.max">
+        Must be less than €2M
+      </section>
+      <section class="form-group input-group">
+        <section class="input-group-prepend">
+          <span class="input-group-text"><img src="../../../../../assets/icons/link-solid.svg"></span>
+        </section>
+        <input class="form-control" placeholder="Image Url" formControlName="imageUrl">
+      </section>
+      <section class="alert alert-danger" *ngIf="f.imageUrl.touched && f.imageUrl.errors?.required">
+        This field is required
+      </section>
+      <section class="alert alert-danger" *ngIf="f.imageUrl.errors?.pattern">
+        Must start with https: and ends with .jpg or .png
+      </section>
+      <section class="form-group button">
+        <button [disabled]="invalid" type="submit" class="btn btn-primary btn-block">Create</button>
+      </section>
+    </form>
+  </section>
+  <section class="col-lg-4"></section>
+</section>

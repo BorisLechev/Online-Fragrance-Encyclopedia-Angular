@@ -30,7 +30,7 @@ export class CreateFragranceComponent implements OnInit, OnDestroy {
   ngOnInit() {
     this.form = this.fb.group({ // group група от много полета form отива в <form> html
       // какво има в полето и валидатори required, че е зад. полето във втори масив, защото иначе 3-я аргумент е асинхронен валидатор
-      name: ['', [Validators.required, Validators.pattern(/^[A-Z][\s\S]{2,15}$/)]], // отива в formControlName на input fullName
+      name: ['', [Validators.required, Validators.pattern(/^[A-Z][\s\S]{2,25}$/)]], // отива в formControlName на input fullName
       fragranceType: ['', Validators.required],
       baseNotes: ['', [Validators.required, Validators.pattern(/(?:,\s+)|(['""].+['""])(?:,\s+)/)]],
       middleNotes: ['', [Validators.required, Validators.pattern(/(?:,\s+)|(['""].+['""])(?:,\s+)/)]],
