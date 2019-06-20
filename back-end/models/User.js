@@ -25,6 +25,11 @@ const userSchema = new Schema({
     },
     roles: [{
         type: Schema.Types.String
+    }],
+    orders: [{
+        type: Schema.Types.ObjectId,
+        default: [],
+        ref: 'Order'
     }]
 });
 
