@@ -8,6 +8,7 @@ import { TokenInterceptor } from './interceptors/token.interceptor';
 import { AuthService } from './services/auth/auth.service';
 import { FragranceService } from './services/fragrance/fragrance.service';
 import { ReviewService } from './services/review/review.service';
+import { ShoppingCartService } from './services/shopping-cart/shopping-cart.service';
 
 @NgModule({
   declarations: [],
@@ -23,7 +24,8 @@ import { ReviewService } from './services/review/review.service';
     TokenInterceptor,
     AuthService,
     FragranceService,
-    ReviewService
+    ReviewService,
+    ShoppingCartService
   ],
   exports: []
 })

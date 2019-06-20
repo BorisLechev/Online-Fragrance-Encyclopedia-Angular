@@ -1,0 +1,25 @@
+<section class="container">
+  <header>
+    <h1>My Orders</h1>
+  </header>
+  <main class="row">
+    <article class="col-md-12">
+      <table class="table table-hover">
+        <thead>
+          <tr>
+            <th>Product Name</th>
+            <th>Quantity</th>
+            <th>Price</th>
+          </tr>
+        </thead>
+        <tbody *ngFor="let order of (orders$ | async)">
+          <tr>
+            <td>{{order.productName}}</td>
+            <td>{{order.quantity}}</td>
+            <td>{{order.price}}</td>
+          </tr>
+        </tbody>
+      </table>
+    </article>
+  </main>
+</section>

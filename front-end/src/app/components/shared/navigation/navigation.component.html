@@ -19,7 +19,7 @@
             <a routerLink="/admin/fragrance/create"><img src="../../../../assets/icons/spray-can-solid.svg">Create</a>
           </li>
           <li *ngIf="authService.isAuthenticated()">
-            <a routerLink="/order/myOrders">My Orders</a>
+            <a routerLink="/user/my-orders">My Orders</a>
           </li>
           <li *ngIf="!authService.isAuthenticated()">
             <a routerLink="/signin"><img src="../../../../assets/icons/user-solid.svg">Log in</a>
@@ -40,7 +40,7 @@
       <ul>
         <li><a routerLink="/home">Home</a></li>
         <li><a routerLink="/signup">Sign up</a></li>
-        <li *ngIf="authService.isAuthenticated()"><a routerLink="/order/myOrders">My Orders</a></li>
+        <li *ngIf="authService.isAuthenticated()"><a routerLink="/user/orders">My Orders</a></li>
         <li *ngIf="authService.isAdmin()"><a routerLink="/admin/fragrance/create">Create</a></li>
         <li *ngIf="!authService.isAuthenticated()"><a routerLink="/signin">Log in</a></li>
         <li *ngIf="authService.isAuthenticated()"><a (click)="logout()" class="logout-link">Logout</a></li>
