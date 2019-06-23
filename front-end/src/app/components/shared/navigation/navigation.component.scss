@@ -23,6 +23,7 @@
         margin: 0 auto;
         transition: 1s;
         background-color: transparent;
+        z-index: 9999;
         // overflow: hidden;
         
         .logo {
@@ -102,6 +103,7 @@
         position: absolute;
         flex: 0 0 auto;
         font-size: 1.7em;
+        z-index: 9999;
     }
 
     .sidebar {
@@ -117,6 +119,7 @@
             height: 3rem;
             margin-top: 0.5rem;
             margin-left: 0.5rem;
+            cursor: pointer;
         }
         
         & > a i {
@@ -144,6 +147,7 @@
                 position: absolute;
                 top: 0; right: 0.5rem;
                 margin: 1rem;
+                cursor: pointer;
 
                 background: url('../../../../assets/icons/times-solid.svg') no-repeat;
                 width: 3rem;

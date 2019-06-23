@@ -19,7 +19,7 @@
             <a routerLink="/admin/fragrance/create"><img src="../../../../assets/icons/spray-can-solid.svg">Create</a>
           </li>
           <li *ngIf="authService.isAuthenticated()">
-            <a routerLink="/user/my-orders">My Orders</a>
+            <a routerLink="/user/my-orders"><img src="../../../../assets/icons/shopping-cart-solid.svg">My Orders</a>
           </li>
           <li *ngIf="!authService.isAuthenticated()">
             <a routerLink="/signin"><img src="../../../../assets/icons/user-solid.svg">Log in</a>
