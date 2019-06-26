@@ -1,13 +1,13 @@
-# Online-Fragrance-Encyclopedia-Angular
+# Online-Fragrance-Shop-Angular
 
 ## Idea
 ```
-A single page application that stores information about fragrances (reviews, ingredients, comments etc.).
+A single page application that stores information about fragrances (reviews, ingredients, comments, orders etc.).
 ```
 
 ## Design
 ```
-The frontend is built with Angular. The backend is built on Express and it is using MongoDB as database. The application is split into three parts:
+The frontend is built with Angular. The backend is built on Express.js and it is using MongoDB as database. The application is split into three parts:
 ```
    
 ## Public area
@@ -24,6 +24,7 @@ Users can search fragrances.
 Users can share their opinion/review in the comments section.
 Users can delete their comments.
 Users can like/dislike fragrances.
+Users can order fragrances.
 ```
    
 ## Admin area
