@@ -11,8 +11,8 @@ const routes: Routes = [
   { path: 'home', component: HomeComponent },
   { path: 'signin', component: LoginComponent },
   { path: 'signup', component: RegisterComponent },
-  { path: 'user', loadChildren: './components/fragrance/user/user.module#UserFragranceModule', canLoad: [AuthGuard] },
-  { path: 'admin', loadChildren: './components/fragrance/admin/admin.module#AdminFragranceModule', canLoad: [AdminGuard] },
+  { path: 'user', loadChildren: () => import('./components/fragrance/user/user.module').then(m => m.UserFragranceModule), canLoad: [AuthGuard] },
+  { path: 'admin', loadChildren: () => import('./components/fragrance/admin/admin.module').then(m => m.AdminFragranceModule), canLoad: [AdminGuard] },
   { path: '**', redirectTo: '/home' }
 ];
 
